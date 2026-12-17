@@ -1,1 +1,1478 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيادة د. بلال حسن الحسيني | جراحات ومناظير الأنف والأذن والحنجرة</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        mednavy: {
+                            950: '#071525',
+                            900: '#0b2239',
+                            800: '#103152',
+                            700: '#18446e',
+                        },
+                        medteal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f1f5f9;
+            color: #0b2239;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Smooth custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        /* Touch-friendly tap highlight removal */
+        button, a, input, select, textarea {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100 text-mednavy-900 antialiased">
+
+    <!-- ========================================================== -->
+    <!-- TOP HEADER & SEGMENTED VIEW TOGGLE                         -->
+    <!-- ========================================================== -->
+    <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <!-- Clinic Brand -->
+            <div class="flex items-center justify-between sm:justify-start gap-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-medteal-600 to-mednavy-900 text-white flex items-center justify-center shadow-sm shrink-0">
+                        <i class="fa-solid fa-ear-listen text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-extrabold text-sm sm:text-base text-mednavy-900 leading-tight">
+                            عيادة د. بلال حسن الحسيني
+                        </h1>
+                        <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
+                            جراحات ومناظير الأنف والأذن والحنجرة
+                        </p>
+                    </div>
+                </div>
+                <!-- Mobile WhatsApp Quick Icon -->
+                <a
+                    href="https://wa.me/201026748871"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="sm:hidden w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center"
+                    aria-label="تواصل واتساب"
+                >
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                </a>
+            </div>
+
+            <!-- Segmented Toggle Bar -->
+            <nav class="flex bg-slate-100 p-1 rounded-xl border border-slate-200 w-full sm:w-auto" aria-label="التبديل بين الواجهات">
+                <button
+                    id="nav-patient-btn"
+                    type="button"
+                    onclick="switchView('patient')"
+                    class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-medteal-700 shadow-sm"
+                >
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>حجز موعد (للمرضى)</span>
+                </button>
+                <button
+                    id="nav-admin-btn"
+                    type="button"
+                    onclick="switchView('admin')"
+                    class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-mednavy-900"
+                >
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>لوحة التحكم (للعيادة)</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hidden File Input for Doctor Avatar Upload -->
+    <input
+        type="file"
+        id="doctor-photo-input"
+        accept="image/*"
+        class="hidden"
+        onchange="handleDoctorPhotoUpload(event)"
+    >
+
+    <!-- ========================================================== -->
+    <!-- MAIN CONTENT CONTAINER                                     -->
+    <!-- ========================================================== -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7">
+
+        <!-- -------------------------------------------------------- -->
+        <!-- VIEW 1: PATIENT BOOKING (حجز موعد للمرضى)                 -->
+        <!-- -------------------------------------------------------- -->
+        <section id="patient-view" class="fade-in space-y-5 sm:space-y-6">
+
+            <!-- Hero Profile Card -->
+            <div class="bg-gradient-to-l from-mednavy-900 via-mednavy-800 to-medteal-700 rounded-3xl p-5 sm:p-7 text-white shadow-lg relative overflow-hidden">
+                <!-- Subtle Decorative Circle -->
+                <div class="absolute -left-12 -top-12 w-48 h-48 rounded-full bg-white/5 pointer-events-none"></div>
+                <div class="absolute left-16 -bottom-16 w-40 h-40 rounded-full bg-medteal-500/15 pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col md:flex-row items-center md:items-start justify-between gap-5">
+                    <!-- Avatar + Info -->
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-right gap-4 sm:gap-5">
+                        <div class="flex flex-col items-center gap-2 shrink-0">
+                            <div
+                                id="doctor-avatar-container"
+                                class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white/95 border-4 border-medteal-200/80 shadow-xl overflow-hidden flex items-center justify-center"
+                            >
+                                <!-- Populated via JS (uploaded photo or clean SVG fallback) -->
+                            </div>
+                            <button
+                                type="button"
+                                onclick="triggerPhotoPicker()"
+                                class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-[11px] font-bold text-white transition flex items-center gap-1.5"
+                            >
+                                <i class="fa-solid fa-camera text-medteal-200"></i>
+                                <span>تغيير الصورة</span>
+                            </button>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-medteal-500/25 border border-medteal-300/30 text-medteal-100 text-xs font-bold">
+                                <i class="fa-solid fa-user-doctor"></i>
+                                <span>استشاري / جراحات دقيقة ومناظير</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold leading-snug">
+                                عيادة د. بلال حسن الحسيني
+                            </h2>
+                            <p class="text-sm sm:text-base text-slate-200 font-medium">
+                                لجراحات ومناظير الأنف والأذن والحنجرة
+                            </p>
+
+                            <!-- Branch Badges -->
+                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/10 border border-white/15 text-xs font-bold text-white">
+                                    <i class="fa-solid fa-location-dot text-medteal-300"></i>
+                                    <span>كفر صقر - برج سند</span>
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/10 border border-white/15 text-xs font-bold text-white">
+                                    <i class="fa-solid fa-location-dot text-medteal-300"></i>
+                                    <span>المقاطعة - برج الأطباء</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Call / WhatsApp Actions -->
+                    <div class="flex flex-col sm:flex-row md:flex-col items-stretch gap-2.5 w-full sm:w-auto shrink-0">
+                        <a
+                            href="https://wa.me/201026748871"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="px-5 py-3 rounded-2xl bg-[#25D366] hover:bg-[#1ebe57] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
+                        >
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>واتساب العيادة</span>
+                        </a>
+                        <a
+                            href="tel:+201026748871"
+                            class="px-5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2"
+                        >
+                            <i class="fa-solid fa-phone"></i>
+                            <span dir="ltr">+20 10 26748871</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+
+                <!-- Steps 1-3 (8 cols) -->
+                <div class="lg:col-span-8 space-y-5">
+
+                    <!-- Step 1: Branch Selection -->
+                    <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-sm">
+                        <h3 class="text-base sm:text-lg font-extrabold text-mednavy-900 mb-3.5 flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-full bg-medteal-100 text-medteal-700 text-xs font-extrabold flex items-center justify-center">1</span>
+                            <span>اختر الفرع المناسب</span>
+                        </h3>
+                        <div id="branches-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Service Selection -->
+                    <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-3.5">
+                            <h3 class="text-base sm:text-lg font-extrabold text-mednavy-900 flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-full bg-medteal-100 text-medteal-700 text-xs font-extrabold flex items-center justify-center">2</span>
+                                <span>نوع الكشف / الخدمة</span>
+                            </h3>
+                            <span class="text-xs font-bold text-slate-500">بالجنيه المصري (ج.م)</span>
+                        </div>
+                        <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Date, Period & Time Slots -->
+                    <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+                        <h3 class="text-base sm:text-lg font-extrabold text-mednavy-900 flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-full bg-medteal-100 text-medteal-700 text-xs font-extrabold flex items-center justify-center">3</span>
+                            <span>التاريخ والفترة والموعد</span>
+                        </h3>
+
+                        <!-- Date Picker + Period Toggle -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="booking-date-input" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+                                    اختر التاريخ
+                                </label>
+                                <input
+                                    type="date"
+                                    id="booking-date-input"
+                                    onchange="handlePatientDateChange(this.value)"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-medteal-600 focus:ring-2 focus:ring-medteal-100 outline-none text-sm font-bold text-mednavy-900 transition"
+                                >
+                            </div>
+
+                            <div>
+                                <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+                                    الفترة
+                                </label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button
+                                        type="button"
+                                        id="period-btn-morning"
+                                        onclick="selectPatientPeriod('morning')"
+                                        class="px-3 py-2.5 rounded-xl border-2 text-center transition-all text-xs font-bold"
+                                    >
+                                        <div>صباحي</div>
+                                        <div class="text-[11px] font-medium opacity-80">10:00 ص - 2:00 م</div>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        id="period-btn-evening"
+                                        onclick="selectPatientPeriod('evening')"
+                                        class="px-3 py-2.5 rounded-xl border-2 text-center transition-all text-xs font-bold"
+                                    >
+                                        <div>مسائي</div>
+                                        <div class="text-[11px] font-medium opacity-80">5:00 م - 10:00 م</div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Time Slot Grid -->
+                        <div class="pt-2 border-t border-slate-100">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="text-xs sm:text-sm font-bold text-slate-700">المواعيد المتاحة</span>
+                                <div class="flex items-center gap-3 text-[11px] font-bold text-slate-500">
+                                    <span class="inline-flex items-center gap-1">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-medteal-600"></span> متاح
+                                    </span>
+                                    <span class="inline-flex items-center gap-1">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span> محجوز / إجازة
+                                    </span>
+                                </div>
+                            </div>
+                            <div id="patient-slots-container">
+                                <!-- Rendered by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Patient Details & Submit (4 cols) -->
+                <div class="lg:col-span-4">
+                    <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-sm lg:sticky lg:top-24">
+                        <h3 class="text-base sm:text-lg font-extrabold text-mednavy-900 mb-4 flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-full bg-medteal-100 text-medteal-700 text-xs font-extrabold flex items-center justify-center">4</span>
+                            <span>بيانات المريض وتأكيد الحجز</span>
+                        </h3>
+
+                        <form id="patient-booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-3.5">
+                            <div>
+                                <label for="patient-name-input" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
+                                    اسم المريض <span class="text-rose-500">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="patient-name-input"
+                                    required
+                                    placeholder="الاسم ثلاثي"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-medteal-600 focus:ring-2 focus:ring-medteal-100 outline-none text-sm transition"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="patient-phone-input" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
+                                    رقم الهاتف / واتساب <span class="text-rose-500">*</span>
+                                </label>
+                                <input
+                                    type="tel"
+                                    id="patient-phone-input"
+                                    required
+                                    dir="ltr"
+                                    placeholder="010XXXXXXXX"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-medteal-600 focus:ring-2 focus:ring-medteal-100 outline-none text-sm text-left transition"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="patient-notes-input" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
+                                    ملاحظات (اختياري)
+                                </label>
+                                <textarea
+                                    id="patient-notes-input"
+                                    rows="2"
+                                    placeholder="أي أعراض أو استفسار للطبيب..."
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-medteal-600 focus:ring-2 focus:ring-medteal-100 outline-none text-sm resize-none transition"
+                                ></textarea>
+                            </div>
+
+                            <!-- Live Booking Summary -->
+                            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-2 text-xs">
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-slate-500">الفرع:</span>
+                                    <span id="summary-branch" class="font-bold text-mednavy-900">-</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-slate-500">الخدمة:</span>
+                                    <span id="summary-service" class="font-bold text-mednavy-900">-</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-slate-500">التاريخ والفترة:</span>
+                                    <span id="summary-date-period" class="font-bold text-slate-800">-</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-slate-500">الموعد:</span>
+                                    <span id="summary-slot" class="font-bold text-amber-600">لم يُحدد</span>
+                                </div>
+                                <div class="flex justify-between gap-2 pt-2 border-t border-slate-200 text-sm">
+                                    <span class="font-bold text-slate-700">القيمة:</span>
+                                    <span id="summary-price" class="font-extrabold text-medteal-700">-</span>
+                                </div>
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="w-full py-3.5 px-4 rounded-xl bg-medteal-600 hover:bg-medteal-700 active:scale-[0.99] text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2"
+                            >
+                                <i class="fa-solid fa-ticket"></i>
+                                <span>تأكيد الحجز وإصدار التذكرة</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- -------------------------------------------------------- -->
+        <!-- VIEW 2: CLINIC DASHBOARD (لوحة التحكم للعيادة)            -->
+        <!-- -------------------------------------------------------- -->
+        <section id="admin-view" class="hidden fade-in space-y-5 sm:space-y-6">
+
+            <!-- Header Action Bar -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-mednavy-900">
+                        لوحة التحكم وإدارة الحجوزات
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500">
+                        متابعة مواعيد فرعي كفر صقر والمقاطعة — حفظ تلقائي على الجهاز
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button
+                        type="button"
+                        onclick="openManualModal()"
+                        class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-medteal-600 hover:bg-medteal-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-1.5"
+                    >
+                        <i class="fa-solid fa-plus"></i>
+                        <span>إضافة حجز يدوي</span>
+                    </button>
+                    <button
+                        type="button"
+                        onclick="triggerPhotoPicker()"
+                        class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-mednavy-900 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5"
+                    >
+                        <i class="fa-solid fa-image"></i>
+                        <span>صورة الطبيب</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Summary Stats Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-slate-500">إجمالي الحجوزات</p>
+                        <p id="stat-total" class="text-2xl sm:text-3xl font-extrabold text-mednavy-900 mt-1">0</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 text-mednavy-800 flex items-center justify-center">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-slate-500">مؤكد</p>
+                        <p id="stat-confirmed" class="text-2xl sm:text-3xl font-extrabold text-medteal-700 mt-1">0</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-medteal-50 text-medteal-700 flex items-center justify-center">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-slate-500">قيد الانتظار</p>
+                        <p id="stat-pending" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-slate-500">مكتمل</p>
+                        <p id="stat-completed" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters Bar -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div>
+                    <label for="filter-date" class="block text-xs font-bold text-slate-600 mb-1">تصفية بالتاريخ</label>
+                    <input
+                        type="date"
+                        id="filter-date"
+                        onchange="renderAdminDashboard()"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold outline-none focus:border-medteal-600"
+                    >
+                </div>
+                <div>
+                    <label for="filter-branch" class="block text-xs font-bold text-slate-600 mb-1">تصفية بالفرع</label>
+                    <select
+                        id="filter-branch"
+                        onchange="renderAdminDashboard()"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold outline-none focus:border-medteal-600"
+                    >
+                        <option value="all">كل الفروع</option>
+                        <option value="kafr_saqr">كفر صقر - برج سند</option>
+                        <option value="muqataa">المقاطعة - برج الأطباء</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="filter-status" class="block text-xs font-bold text-slate-600 mb-1">تصفية بالحالة</label>
+                    <select
+                        id="filter-status"
+                        onchange="renderAdminDashboard()"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold outline-none focus:border-medteal-600"
+                    >
+                        <option value="all">كل الحالات</option>
+                        <option value="pending">قيد الانتظار</option>
+                        <option value="confirmed">مؤكد</option>
+                        <option value="completed">مكتمل</option>
+                        <option value="cancelled">ملغي</option>
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button
+                        type="button"
+                        onclick="clearAdminFilters()"
+                        class="w-full px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition"
+                    >
+                        عرض كل الحجوزات
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bookings Table -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-4 border-b border-slate-200 flex items-center justify-between gap-2">
+                    <h3 class="font-extrabold text-sm sm:text-base text-mednavy-900">جدول الحجوزات</h3>
+                    <span id="filtered-count-label" class="text-xs font-bold text-slate-500">0 حجز</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right text-xs sm:text-sm">
+                        <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                            <tr>
+                                <th class="px-4 py-3 whitespace-nowrap">الدور</th>
+                                <th class="px-4 py-3 whitespace-nowrap">المريض</th>
+                                <th class="px-4 py-3 whitespace-nowrap">الفرع</th>
+                                <th class="px-4 py-3 whitespace-nowrap">الخدمة</th>
+                                <th class="px-4 py-3 whitespace-nowrap">التاريخ والموعد</th>
+                                <th class="px-4 py-3 whitespace-nowrap">الحالة</th>
+                                <th class="px-4 py-3 text-center whitespace-nowrap">إجراءات سريعة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-bookings-body" class="divide-y divide-slate-100">
+                            <!-- Rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="admin-empty-box" class="hidden py-10 px-4 text-center text-slate-500">
+                    <i class="fa-regular fa-folder-open text-3xl text-slate-300 mb-2"></i>
+                    <p class="font-bold text-sm">لا توجد حجوزات مطابقة للتصفية الحالية</p>
+                </div>
+            </div>
+
+            <!-- Manage Closed Dates / Holidays -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <h3 class="font-extrabold text-base text-mednavy-900 flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-xmark text-rose-500"></i>
+                        <span>إدارة المواعيد والإجازات</span>
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        أضف أي تاريخ لإغلاق الحجز فيه (إجازة أو سفر)، ويمكنك إعادة فتحه في أي وقت.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <input
+                        type="date"
+                        id="block-date-input"
+                        class="flex-1 sm:max-w-xs px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-bold outline-none focus:border-medteal-600"
+                    >
+                    <button
+                        type="button"
+                        onclick="blockSelectedDate()"
+                        class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5"
+                    >
+                        <i class="fa-solid fa-ban"></i>
+                        <span>إغلاق هذا اليوم</span>
+                    </button>
+                </div>
+
+                <div id="closed-dates-list" class="flex flex-wrap gap-2">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================================== -->
+    <!-- FOOTER                                                     -->
+    <!-- ========================================================== -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <div class="font-bold text-mednavy-900">
+                عيادة د. بلال حسن الحسيني لجراحات ومناظير الأنف والأذن والحنجرة
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="https://wa.me/201026748871" target="_blank" rel="noopener noreferrer" class="hover:text-medteal-700 font-semibold">
+                    واتساب: <span dir="ltr">+20 10 26748871</span>
+                </a>
+                <a href="mailto:belhosseny2011@gmail.com" class="hover:text-medteal-700 font-semibold">
+                    belhosseny2011@gmail.com
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================== -->
+    <!-- DIGITAL BOOKING TICKET MODAL                               -->
+    <!-- ========================================================== -->
+    <div id="ticket-modal" class="fixed inset-0 bg-mednavy-950/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden fade-in border border-slate-200">
+            <div class="bg-gradient-to-l from-mednavy-900 to-medteal-700 p-5 text-center text-white">
+                <div class="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center mx-auto mb-2 text-xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="text-lg font-extrabold">تم تسجيل حجزك بنجاح</h3>
+                <p class="text-xs text-medteal-100 mt-0.5">عيادة د. بلال حسن الحسيني</p>
+            </div>
+
+            <div class="p-5 space-y-4">
+                <div class="bg-medteal-50 border-2 border-dashed border-medteal-300 rounded-2xl p-3.5 text-center">
+                    <div class="text-xs font-bold text-medteal-700">رقم الدور</div>
+                    <div id="ticket-queue" class="text-3xl font-black text-mednavy-900">#1</div>
+                </div>
+
+                <div class="space-y-2 text-xs sm:text-sm">
+                    <div class="flex justify-between py-1 border-b border-slate-100">
+                        <span class="text-slate-500">المريض:</span>
+                        <span id="ticket-name" class="font-bold text-mednavy-900">-</span>
+                    </div>
+                    <div class="flex justify-between py-1 border-b border-slate-100">
+                        <span class="text-slate-500">رقم الهاتف:</span>
+                        <span id="ticket-phone" dir="ltr" class="font-bold text-slate-800">-</span>
+                    </div>
+                    <div class="flex justify-between py-1 border-b border-slate-100">
+                        <span class="text-slate-500">الفرع:</span>
+                        <span id="ticket-branch" class="font-bold text-mednavy-900">-</span>
+                    </div>
+                    <div class="flex justify-between py-1 border-b border-slate-100">
+                        <span class="text-slate-500">الخدمة:</span>
+                        <span id="ticket-service" class="font-bold text-slate-800">-</span>
+                    </div>
+                    <div class="flex justify-between py-1">
+                        <span class="text-slate-500">الموعد:</span>
+                        <span id="ticket-datetime" class="font-bold text-medteal-700">-</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2 pt-1">
+                    <a
+                        id="ticket-wa-btn"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe57] text-white font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2"
+                    >
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>تأكيد الحجز عبر واتساب</span>
+                    </a>
+                    <button
+                        type="button"
+                        onclick="closeTicketModal()"
+                        class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition"
+                    >
+                        إغلاق
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- MANUAL BOOKING MODAL (ADMIN)                               -->
+    <!-- ========================================================== -->
+    <div id="manual-modal" class="fixed inset-0 bg-mednavy-950/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden fade-in border border-slate-200">
+            <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-mednavy-900">إضافة حجز يدوي</h3>
+                <button
+                    type="button"
+                    onclick="closeManualModal()"
+                    class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="manual-booking-form" onsubmit="handleManualBookingSubmit(event)" class="p-5 space-y-3.5">
+                <div>
+                    <label for="manual-name" class="block text-xs font-bold text-slate-700 mb-1">اسم المريض *</label>
+                    <input type="text" id="manual-name" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-medteal-600">
+                </div>
+                <div>
+                    <label for="manual-phone" class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف *</label>
+                    <input type="tel" id="manual-phone" required dir="ltr" placeholder="010XXXXXXXX" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-left outline-none focus:border-medteal-600">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="manual-branch" class="block text-xs font-bold text-slate-700 mb-1">الفرع</label>
+                        <select id="manual-branch" onchange="refreshManualTimeSlots()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-medteal-600">
+                            <option value="kafr_saqr">كفر صقر - برج سند</option>
+                            <option value="muqataa">المقاطعة - برج الأطباء</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="manual-service" class="block text-xs font-bold text-slate-700 mb-1">الخدمة</label>
+                        <select id="manual-service" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-medteal-600">
+                            <!-- JS populated -->
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="manual-date" class="block text-xs font-bold text-slate-700 mb-1">التاريخ *</label>
+                        <input type="date" id="manual-date" required onchange="refreshManualTimeSlots()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm outline-none focus:border-medteal-600">
+                    </div>
+                    <div>
+                        <label for="manual-period" class="block text-xs font-bold text-slate-700 mb-1">الفترة</label>
+                        <select id="manual-period" onchange="refreshManualTimeSlots()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-medteal-600">
+                            <option value="morning">صباحي</option>
+                            <option value="evening">مسائي</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="manual-time" class="block text-xs font-bold text-slate-700 mb-1">الموعد المتاح *</label>
+                    <select id="manual-time" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:border-medteal-600">
+                        <!-- JS populated -->
+                    </select>
+                </div>
+                <div>
+                    <label for="manual-notes" class="block text-xs font-bold text-slate-700 mb-1">ملاحظات</label>
+                    <input type="text" id="manual-notes" placeholder="حجز هاتفي / بالعيادة" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-medteal-600">
+                </div>
+                <div class="pt-1 flex gap-2">
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-medteal-600 hover:bg-medteal-700 text-white font-bold text-sm transition">
+                        حفظ الحجز
+                    </button>
+                    <button type="button" onclick="closeManualModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- TOAST NOTIFICATION                                         -->
+    <!-- ========================================================== -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-mednavy-900 text-white px-5 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 fade-in">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">تم بنجاح</span>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- APPLICATION LOGIC                                          -->
+    <!-- ========================================================== -->
+    <script>
+        const STORAGE_KEY = 'dr_belal_alhosiny_ent_v2';
+        const CLINIC_WA_NUMBER = '201026748871';
+
+        const BRANCHES = [
+            { id: 'kafr_saqr', name: 'كفر صقر - برج سند', short: 'كفر صقر' },
+            { id: 'muqataa', name: 'المقاطعة - برج الأطباء', short: 'المقاطعة' }
+        ];
+
+        const SERVICES = [
+            { id: 'new', name: 'كشف جديد', price: '250 ج.م', icon: 'fa-stethoscope' },
+            { id: 'followup', name: 'استشارة', price: '100 ج.م', icon: 'fa-comments' },
+            { id: 'endoscopy', name: 'مناظير أنف وأذن وحنجرة', price: '400 ج.م', icon: 'fa-microscope' },
+            { id: 'procedure', name: 'متابعة عمليات / إجراء بسيط', price: '150 ج.م', icon: 'fa-kit-medical' }
+        ];
+
+        const SLOTS = {
+            morning: ['10:00 ص', '10:30 ص', '11:00 ص', '11:30 ص', '12:00 م', '12:30 م', '01:00 م', '01:30 م'],
+            evening: ['05:00 م', '05:30 م', '06:00 م', '06:30 م', '07:00 م', '07:30 م', '08:00 م', '08:30 م', '09:00 م', '09:30 م']
+        };
+
+        function getTodayISO() {
+            const d = new Date();
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        const TODAY_ISO = getTodayISO();
+
+        function createInitialState() {
+            return {
+                selectedBranch: 'kafr_saqr',
+                selectedService: 'new',
+                selectedDate: TODAY_ISO,
+                selectedPeriod: 'evening',
+                selectedTime: null,
+                doctorPhoto: null,
+                closedDates: [],
+                bookings: [
+                    {
+                        id: 101,
+                        queueNum: 1,
+                        branchId: 'kafr_saqr',
+                        serviceId: 'new',
+                        date: TODAY_ISO,
+                        period: 'evening',
+                        time: '05:30 م',
+                        patientName: 'محمد عبد الرحمن السيد',
+                        phone: '01012345678',
+                        notes: 'التهاب بالجيوب الأنفية وصداع',
+                        status: 'confirmed'
+                    },
+                    {
+                        id: 102,
+                        queueNum: 2,
+                        branchId: 'kafr_saqr',
+                        serviceId: 'endoscopy',
+                        date: TODAY_ISO,
+                        period: 'evening',
+                        time: '06:30 م',
+                        patientName: 'فاطمة حسن علي',
+                        phone: '01122334455',
+                        notes: 'منظار حنجرة بسبب بحة الصوت',
+                        status: 'pending'
+                    },
+                    {
+                        id: 103,
+                        queueNum: 1,
+                        branchId: 'muqataa',
+                        serviceId: 'followup',
+                        date: TODAY_ISO,
+                        period: 'morning',
+                        time: '11:00 ص',
+                        patientName: 'أحمد سمير إبراهيم',
+                        phone: '01298765432',
+                        notes: 'استشارة بعد غسيل الأذن',
+                        status: 'completed'
+                    }
+                ]
+            };
+        }
+
+        let state = loadState();
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return createInitialState();
+                const parsed = JSON.parse(raw);
+                const def = createInitialState();
+                return {
+                    ...def,
+                    ...parsed,
+                    selectedDate: parsed.selectedDate || TODAY_ISO,
+                    closedDates: Array.isArray(parsed.closedDates) ? parsed.closedDates : [],
+                    bookings: Array.isArray(parsed.bookings) ? parsed.bookings : def.bookings
+                };
+            } catch (err) {
+                console.error('Failed to load state:', err);
+                return createInitialState();
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (err) {
+                console.error('Failed to save state (maybe storage quota exceeded):', err);
+                showToast('تعذر حفظ البيانات محلياً (ربما حجم الصورة كبير)', true);
+            }
+        }
+
+        function getBranch(id) {
+            return BRANCHES.find(b => b.id === id) || BRANCHES[0];
+        }
+
+        function getService(id) {
+            return SERVICES.find(s => s.id === id) || SERVICES[0];
+        }
+
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const text = document.getElementById('toast-msg');
+            text.textContent = msg;
+            icon.className = isError
+                ? 'fa-solid fa-circle-exclamation text-rose-400'
+                : 'fa-solid fa-circle-check text-emerald-400';
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimeout);
+            window.__toastTimeout = setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        function isSlotBooked(date, branchId, period, time) {
+            return state.bookings.some(
+                b => b.date === date && b.branchId === branchId && b.period === period && b.time === time && b.status !== 'cancelled'
+            );
+        }
+
+        // ==========================================================
+        // DOCTOR AVATAR & UPLOAD
+        // ==========================================================
+        function renderDoctorAvatar() {
+            const container = document.getElementById('doctor-avatar-container');
+            if (!container) return;
+
+            if (state.doctorPhoto) {
+                container.innerHTML = `<img src="${state.doctorPhoto}" alt="د. بلال حسن الحسيني" class="w-full h-full object-cover">`;
+            } else {
+                container.innerHTML = `
+                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="صورة الطبيب">
+                        <defs>
+                            <linearGradient id="docBg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#e0f2fe"/>
+                                <stop offset="100%" stop-color="#ccfbf1"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="120" height="120" fill="url(#docBg)"/>
+                        <path d="M22 120 C26 92, 42 82, 60 82 C78 82, 94 92, 98 120 Z" fill="#ffffff"/>
+                        <path d="M48 82 L60 112 L72 82 Z" fill="#0d9488"/>
+                        <circle cx="60" cy="48" r="21" fill="#0b2239"/>
+                        <path d="M44 102 C44 88, 76 88, 76 102" fill="none" stroke="#18446e" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="76" cy="100" r="4" fill="#14b8a6"/>
+                    </svg>
+                `;
+            }
+        }
+
+        function triggerPhotoPicker() {
+            document.getElementById('doctor-photo-input').click();
+        }
+
+        function handleDoctorPhotoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                showToast('يرجى اختيار ملف صورة صالح', true);
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                state.doctorPhoto = e.target.result;
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                    showToast('تم تحديث وحفظ صورة الطبيب');
+                } catch (err) {
+                    console.warn('Image too large for localStorage:', err);
+                    showToast('تم عرض الصورة (قد لا تُحفظ بعد تحديث الصفحة لكبر حجمها)', true);
+                }
+                renderDoctorAvatar();
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        // ==========================================================
+        // VIEW SWITCHING
+        // ==========================================================
+        function switchView(view) {
+            const patientView = document.getElementById('patient-view');
+            const adminView = document.getElementById('admin-view');
+            const btnPatient = document.getElementById('nav-patient-btn');
+            const btnAdmin = document.getElementById('nav-admin-btn');
+
+            if (view === 'patient') {
+                patientView.classList.remove('hidden');
+                adminView.classList.add('hidden');
+                btnPatient.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-medteal-700 shadow-sm';
+                btnAdmin.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-mednavy-900';
+                renderPatientView();
+            } else {
+                patientView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                btnAdmin.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-medteal-700 shadow-sm';
+                btnPatient.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-mednavy-900';
+                renderAdminDashboard();
+            }
+        }
+
+        // ==========================================================
+        // PATIENT BOOKING VIEW
+        // ==========================================================
+        function renderPatientView() {
+            // Branches
+            document.getElementById('branches-grid').innerHTML = BRANCHES.map(b => {
+                const active = state.selectedBranch === b.id;
+                return `
+                    <button
+                        type="button"
+                        onclick="selectPatientBranch('${b.id}')"
+                        class="p-3.5 rounded-xl border-2 text-right transition-all flex items-center gap-3 ${
+                            active
+                                ? 'border-medteal-600 bg-medteal-50 ring-2 ring-medteal-100'
+                                : 'border-slate-200 bg-white hover:border-medteal-300'
+                        }"
+                    >
+                        <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                            active ? 'bg-medteal-600 text-white' : 'bg-slate-100 text-slate-600'
+                        }">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </span>
+                        <span class="font-extrabold text-sm text-mednavy-900">${b.name}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Services
+            document.getElementById('services-grid').innerHTML = SERVICES.map(s => {
+                const active = state.selectedService === s.id;
+                return `
+                    <button
+                        type="button"
+                        onclick="selectPatientService('${s.id}')"
+                        class="p-3.5 rounded-xl border-2 text-right transition-all flex items-center justify-between gap-2 ${
+                            active
+                                ? 'border-medteal-600 bg-medteal-50 ring-2 ring-medteal-100'
+                                : 'border-slate-200 bg-white hover:border-medteal-300'
+                        }"
+                    >
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm shrink-0 ${
+                                active ? 'bg-medteal-600 text-white' : 'bg-slate-100 text-slate-600'
+                            }">
+                                <i class="fa-solid ${s.icon}"></i>
+                            </span>
+                            <span class="font-bold text-xs sm:text-sm text-mednavy-900">${s.name}</span>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold whitespace-nowrap ${
+                            active ? 'bg-medteal-700 text-white' : 'bg-slate-100 text-slate-700'
+                        }">${s.price}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Date input
+            const dateInput = document.getElementById('booking-date-input');
+            dateInput.min = TODAY_ISO;
+            dateInput.value = state.selectedDate;
+
+            // Period buttons
+            const mBtn = document.getElementById('period-btn-morning');
+            const eBtn = document.getElementById('period-btn-evening');
+            mBtn.className = `px-3 py-2.5 rounded-xl border-2 text-center transition-all text-xs font-bold ${
+                state.selectedPeriod === 'morning'
+                    ? 'border-medteal-600 bg-medteal-50 text-medteal-800'
+                    : 'border-slate-200 bg-white text-slate-600 hover:border-medteal-300'
+            }`;
+            eBtn.className = `px-3 py-2.5 rounded-xl border-2 text-center transition-all text-xs font-bold ${
+                state.selectedPeriod === 'evening'
+                    ? 'border-medteal-600 bg-medteal-50 text-medteal-800'
+                    : 'border-slate-200 bg-white text-slate-600 hover:border-medteal-300'
+            }`;
+
+            // Time slots
+            const slotsBox = document.getElementById('patient-slots-container');
+            if (state.closedDates.includes(state.selectedDate)) {
+                state.selectedTime = null;
+                slotsBox.innerHTML = `
+                    <div class="rounded-2xl bg-rose-50 border border-rose-200 p-5 text-center text-rose-700">
+                        <i class="fa-solid fa-calendar-xmark text-2xl mb-1.5"></i>
+                        <p class="font-bold text-sm">هذا اليوم إجازة / مغلق للحجز</p>
+                        <p class="text-xs text-rose-600 mt-0.5">يرجى اختيار تاريخ آخر متاح.</p>
+                    </div>
+                `;
+            } else {
+                const slotsList = SLOTS[state.selectedPeriod] || SLOTS.evening;
+                if (state.selectedTime && isSlotBooked(state.selectedDate, state.selectedBranch, state.selectedPeriod, state.selectedTime)) {
+                    state.selectedTime = null;
+                }
+                slotsBox.innerHTML = `
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        ${slotsList.map(time => {
+                            const booked = isSlotBooked(state.selectedDate, state.selectedBranch, state.selectedPeriod, time);
+                            const selected = state.selectedTime === time && !booked;
+                            if (booked) {
+                                return `
+                                    <button
+                                        type="button"
+                                        disabled
+                                        class="py-2.5 px-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 text-xs font-bold cursor-not-allowed flex flex-col items-center"
+                                    >
+                                        <span class="line-through">${time}</span>
+                                        <span class="text-[10px]">محجوز</span>
+                                    </button>
+                                `;
+                            }
+                            return `
+                                <button
+                                    type="button"
+                                    onclick="selectPatientTime('${time}')"
+                                    class="py-3 px-2 rounded-xl border-2 text-xs sm:text-sm font-bold transition-all ${
+                                        selected
+                                            ? 'border-medteal-600 bg-medteal-600 text-white shadow-sm'
+                                            : 'border-slate-200 bg-white text-mednavy-900 hover:border-medteal-400 hover:bg-medteal-50'
+                                    }"
+                                >
+                                    ${time}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }
+
+            // Summary
+            const br = getBranch(state.selectedBranch);
+            const sv = getService(state.selectedService);
+            document.getElementById('summary-branch').textContent = br.name;
+            document.getElementById('summary-service').textContent = sv.name;
+            document.getElementById('summary-price').textContent = sv.price;
+            document.getElementById('summary-date-period').textContent = `${state.selectedDate} (${state.selectedPeriod === 'morning' ? 'صباحي' : 'مسائي'})`;
+            const slotEl = document.getElementById('summary-slot');
+            if (state.selectedTime && !state.closedDates.includes(state.selectedDate)) {
+                slotEl.textContent = state.selectedTime;
+                slotEl.className = 'font-bold text-medteal-700';
+            } else {
+                slotEl.textContent = 'لم يُحدد';
+                slotEl.className = 'font-bold text-amber-600';
+            }
+        }
+
+        function selectPatientBranch(branchId) {
+            state.selectedBranch = branchId;
+            state.selectedTime = null;
+            saveState();
+            renderPatientView();
+        }
+
+        function selectPatientService(serviceId) {
+            state.selectedService = serviceId;
+            saveState();
+            renderPatientView();
+        }
+
+        function handlePatientDateChange(newDate) {
+            state.selectedDate = newDate || TODAY_ISO;
+            state.selectedTime = null;
+            saveState();
+            renderPatientView();
+        }
+
+        function selectPatientPeriod(period) {
+            state.selectedPeriod = period;
+            state.selectedTime = null;
+            saveState();
+            renderPatientView();
+        }
+
+        function selectPatientTime(time) {
+            state.selectedTime = time;
+            renderPatientView();
+        }
+
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            if (state.closedDates.includes(state.selectedDate)) {
+                showToast('هذا اليوم إجازة، اختر تاريخاً آخر', true);
+                return;
+            }
+            if (!state.selectedTime) {
+                showToast('يرجى اختيار الموعد المتاح أولاً', true);
+                return;
+            }
+            if (isSlotBooked(state.selectedDate, state.selectedBranch, state.selectedPeriod, state.selectedTime)) {
+                showToast('هذا الموعد محجوز بالفعل، اختر موعداً آخر', true);
+                renderPatientView();
+                return;
+            }
+
+            const patientName = document.getElementById('patient-name-input').value.trim();
+            const phone = document.getElementById('patient-phone-input').value.trim();
+            const notes = document.getElementById('patient-notes-input').value.trim();
+
+            const sameDayBranch = state.bookings.filter(
+                b => b.date === state.selectedDate && b.branchId === state.selectedBranch
+            );
+            const queueNum = sameDayBranch.length > 0
+                ? Math.max(...sameDayBranch.map(b => Number(b.queueNum) || 0)) + 1
+                : 1;
+
+            const booking = {
+                id: Date.now(),
+                queueNum,
+                branchId: state.selectedBranch,
+                serviceId: state.selectedService,
+                date: state.selectedDate,
+                period: state.selectedPeriod,
+                time: state.selectedTime,
+                patientName,
+                phone,
+                notes,
+                status: 'pending'
+            };
+
+            state.bookings.push(booking);
+            state.selectedTime = null;
+            saveState();
+
+            document.getElementById('patient-booking-form').reset();
+            renderPatientView();
+            openTicketModal(booking);
+        }
+
+        function openTicketModal(booking) {
+            const br = getBranch(booking.branchId);
+            const sv = getService(booking.serviceId);
+            const pText = booking.period === 'morning' ? 'صباحي' : 'مسائي';
+
+            document.getElementById('ticket-queue').textContent = `#${booking.queueNum}`;
+            document.getElementById('ticket-name').textContent = booking.patientName;
+            document.getElementById('ticket-phone').textContent = booking.phone;
+            document.getElementById('ticket-branch').textContent = br.name;
+            document.getElementById('ticket-service').textContent = `${sv.name} (${sv.price})`;
+            document.getElementById('ticket-datetime').textContent = `${booking.date} | ${pText} ${booking.time}`;
+
+            const message = [
+                'مرحباً، أود تأكيد حجز موعد:',
+                'عيادة د. بلال حسن الحسيني لجراحات ومناظير الأنف والأذن والحنجرة',
+                `رقم الدور: #${booking.queueNum}`,
+                `الاسم: ${booking.patientName}`,
+                `الهاتف: ${booking.phone}`,
+                `الفرع: ${br.name}`,
+                `الخدمة: ${sv.name} (${sv.price})`,
+                `التاريخ: ${booking.date}`,
+                `الموعد: ${booking.time} (${pText})`,
+                booking.notes ? `ملاحظات: ${booking.notes}` : ''
+            ].filter(Boolean).join('\n');
+
+            document.getElementById('ticket-wa-btn').href = `https://wa.me/${CLINIC_WA_NUMBER}?text=${encodeURIComponent(message)}`;
+            document.getElementById('ticket-modal').classList.remove('hidden');
+        }
+
+        function closeTicketModal() {
+            document.getElementById('ticket-modal').classList.add('hidden');
+        }
+
+        // ==========================================================
+        // CLINIC DASHBOARD VIEW
+        // ==========================================================
+        function renderAdminDashboard() {
+            // Stats (global across all bookings)
+            document.getElementById('stat-total').textContent = state.bookings.length;
+            document.getElementById('stat-confirmed').textContent = state.bookings.filter(b => b.status === 'confirmed').length;
+            document.getElementById('stat-pending').textContent = state.bookings.filter(b => b.status === 'pending').length;
+            document.getElementById('stat-completed').textContent = state.bookings.filter(b => b.status === 'completed').length;
+
+            // Filters
+            const fDate = document.getElementById('filter-date').value;
+            const fBranch = document.getElementById('filter-branch').value;
+            const fStatus = document.getElementById('filter-status').value;
+
+            const filtered = state.bookings
+                .filter(b => {
+                    if (fDate && b.date !== fDate) return false;
+                    if (fBranch !== 'all' && b.branchId !== fBranch) return false;
+                    if (fStatus !== 'all' && b.status !== fStatus) return false;
+                    return true;
+                })
+                .sort((a, b) => (a.date === b.date ? a.queueNum - b.queueNum : b.date.localeCompare(a.date)));
+
+            document.getElementById('filtered-count-label').textContent = `${filtered.length} حجز`;
+
+            const tbody = document.getElementById('admin-bookings-body');
+            const emptyBox = document.getElementById('admin-empty-box');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                emptyBox.classList.remove('hidden');
+            } else {
+                emptyBox.classList.add('hidden');
+                tbody.innerHTML = filtered.map(b => {
+                    const br = getBranch(b.branchId);
+                    const sv = getService(b.serviceId);
+                    const pLabel = b.period === 'morning' ? 'صباحي' : 'مسائي';
+
+                    let badge = '';
+                    if (b.status === 'confirmed') badge = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-medteal-100 text-medteal-800">مؤكد</span>';
+                    else if (b.status === 'pending') badge = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">قيد الانتظار</span>';
+                    else if (b.status === 'completed') badge = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">مكتمل</span>';
+                    else badge = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">ملغي</span>';
+
+                    // Format Egyptian phone for WhatsApp
+                    const digits = String(b.phone).replace(/\D/g, '');
+                    const waPhone = digits.startsWith('20') ? digits : digits.startsWith('0') ? `20${digits.slice(1)}` : digits;
+                    const patientWaText = `مرحباً ${b.patientName}، نذكركم بموعدكم في عيادة د. بلال حسن الحسيني (${br.name}) يوم ${b.date} الساعة ${b.time} (${pLabel}) - رقم الدور #${b.queueNum}.`;
+
+                    return `
+                        <tr class="hover:bg-slate-50 transition ${b.status === 'cancelled' ? 'opacity-65' : ''}">
+                            <td class="px-4 py-3 font-black text-medteal-700 whitespace-nowrap">#${b.queueNum}</td>
+                            <td class="px-4 py-3">
+                                <div class="font-bold text-mednavy-900 whitespace-nowrap">${b.patientName}</div>
+                                <div class="text-xs text-slate-500" dir="ltr">${b.phone}</div>
+                                ${b.notes ? `<div class="text-[11px] text-slate-500 mt-0.5">${b.notes}</div>` : ''}
+                            </td>
+                            <td class="px-4 py-3 text-slate-700 font-semibold whitespace-nowrap">${br.short}</td>
+                            <td class="px-4 py-3 text-slate-700 whitespace-nowrap">${sv.name}</td>
+                            <td class="px-4 py-3 whitespace-nowrap">
+                                <div class="font-bold text-mednavy-900">${b.time} <span class="text-xs font-normal text-slate-500">(${pLabel})</span></div>
+                                <div class="text-xs text-slate-500">${b.date}</div>
+                            </td>
+                            <td class="px-4 py-3 whitespace-nowrap">${badge}</td>
+                            <td class="px-4 py-3 whitespace-nowrap">
+                                <div class="flex items-center justify-center gap-1.5">
+                                    <button type="button" onclick="updateStatus(${b.id}, 'confirmed')" title="تأكيد" class="px-2 py-1 rounded-lg bg-medteal-50 hover:bg-medteal-100 text-medteal-700 border border-medteal-200 text-xs font-bold transition">تأكيد</button>
+                                    <button type="button" onclick="updateStatus(${b.id}, 'completed')" title="تم الكشف" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">تم الكشف</button>
+                                    <button type="button" onclick="updateStatus(${b.id}, 'cancelled')" title="إلغاء" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-bold transition">إلغاء</button>
+                                    <a href="https://wa.me/${waPhone}?text=${encodeURIComponent(patientWaText)}" target="_blank" rel="noopener noreferrer" title="واتساب المريض" class="w-7 h-7 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center text-xs transition">
+                                        <i class="fa-brands fa-whatsapp"></i>
+                                    </a>
+                                    <button type="button" onclick="deleteBooking(${b.id})" title="حذف" class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 flex items-center justify-center text-xs transition">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            // Closed dates list
+            const closedList = document.getElementById('closed-dates-list');
+            if (state.closedDates.length === 0) {
+                closedList.innerHTML = `<span class="text-xs text-slate-400 font-medium">لا توجد أيام إجازة مسجلة حالياً.</span>`;
+            } else {
+                closedList.innerHTML = state.closedDates.sort().map(d => `
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+                        <span>${d}</span>
+                        <button type="button" onclick="unblockDate('${d}')" class="hover:text-rose-900" title="إعادة فتح اليوم">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </span>
+                `).join('');
+            }
+        }
+
+        function clearAdminFilters() {
+            document.getElementById('filter-date').value = '';
+            document.getElementById('filter-branch').value = 'all';
+            document.getElementById('filter-status').value = 'all';
+            renderAdminDashboard();
+        }
+
+        function updateStatus(id, newStatus) {
+            const b = state.bookings.find(item => item.id === id);
+            if (!b) return;
+            b.status = newStatus;
+            saveState();
+            renderAdminDashboard();
+            showToast('تم تحديث حالة الحجز');
+        }
+
+        function deleteBooking(id) {
+            state.bookings = state.bookings.filter(item => item.id !== id);
+            saveState();
+            renderAdminDashboard();
+            showToast('تم حذف الحجز');
+        }
+
+        function blockSelectedDate() {
+            const input = document.getElementById('block-date-input');
+            const dateVal = input.value;
+            if (!dateVal) {
+                showToast('يرجى اختيار التاريخ أولاً', true);
+                return;
+            }
+            if (!state.closedDates.includes(dateVal)) {
+                state.closedDates.push(dateVal);
+                saveState();
+                renderAdminDashboard();
+                showToast(`تم إغلاق يوم ${dateVal}`);
+            } else {
+                showToast('هذا اليوم مغلق بالفعل', true);
+            }
+            input.value = '';
+        }
+
+        function unblockDate(dateVal) {
+            state.closedDates = state.closedDates.filter(d => d !== dateVal);
+            saveState();
+            renderAdminDashboard();
+            showToast(`تم إعادة فتح يوم ${dateVal}`);
+        }
+
+        // ==========================================================
+        // MANUAL BOOKING MODAL
+        // ==========================================================
+        function openManualModal() {
+            document.getElementById('manual-service').innerHTML = SERVICES.map(s => `<option value="${s.id}">${s.name} (${s.price})</option>`).join('');
+            document.getElementById('manual-date').value = TODAY_ISO;
+            document.getElementById('manual-period').value = 'evening';
+            refreshManualTimeSlots();
+            document.getElementById('manual-modal').classList.remove('hidden');
+        }
+
+        function closeManualModal() {
+            document.getElementById('manual-modal').classList.add('hidden');
+            document.getElementById('manual-booking-form').reset();
+        }
+
+        function refreshManualTimeSlots() {
+            const branchId = document.getElementById('manual-branch').value;
+            const date = document.getElementById('manual-date').value || TODAY_ISO;
+            const period = document.getElementById('manual-period').value;
+            const timeSelect = document.getElementById('manual-time');
+
+            const available = (SLOTS[period] || []).filter(t => !isSlotBooked(date, branchId, period, t));
+            if (available.length === 0) {
+                timeSelect.innerHTML = `<option value="">لا توجد مواعيد متاحة</option>`;
+            } else {
+                timeSelect.innerHTML = available.map(t => `<option value="${t}">${t}</option>`).join('');
+            }
+        }
+
+        function handleManualBookingSubmit(event) {
+            event.preventDefault();
+            const patientName = document.getElementById('manual-name').value.trim();
+            const phone = document.getElementById('manual-phone').value.trim();
+            const branchId = document.getElementById('manual-branch').value;
+            const serviceId = document.getElementById('manual-service').value;
+            const date = document.getElementById('manual-date').value;
+            const period = document.getElementById('manual-period').value;
+            const time = document.getElementById('manual-time').value;
+            const notes = document.getElementById('manual-notes').value.trim() || 'حجز يدوي';
+
+            if (!patientName || !phone || !date || !time) {
+                showToast('يرجى استكمال كافة البيانات المطلوبة', true);
+                return;
+            }
+
+            const sameDayBranch = state.bookings.filter(b => b.date === date && b.branchId === branchId);
+            const queueNum = sameDayBranch.length > 0
+                ? Math.max(...sameDayBranch.map(b => Number(b.queueNum) || 0)) + 1
+                : 1;
+
+            state.bookings.push({
+                id: Date.now(),
+                queueNum,
+                branchId,
+                serviceId,
+                date,
+                period,
+                time,
+                patientName,
+                phone,
+                notes,
+                status: 'confirmed'
+            });
+
+            saveState();
+            closeManualModal();
+            renderAdminDashboard();
+            showToast('تمت إضافة الحجز اليدوي بنجاح');
+        }
+
+        // ==========================================================
+        // INIT
+        // ==========================================================
+        window.onload = function() {
+            renderDoctorAvatar();
+            renderPatientView();
+            renderAdminDashboard();
+        };
+    </script>
+</body>
+                          </html>
