@@ -11,8 +11,8 @@
   <style>
     :root {
       --bg-page: #e8f5ee;
-      --glass-bg: rgba(255, 255, 255, 0.86);
-      --glass-border: rgba(255, 255, 255, 0.9);
+      --glass-bg: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.96);
       --border-green: #cce6d7;
       --text-main: #0f2c1f;
       --text-muted: #4b695b;
@@ -24,7 +24,7 @@
       --red-text: #991b1b;
       --amber-soft: #fef3c7;
       --amber-border: #fcd34d;
-      --shadow-glass: 0 10px 28px rgba(20, 83, 45, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --shadow-glass: 0 10px 28px rgba(20, 83, 45, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
       --shadow-btn: 0 7px 18px rgba(21, 128, 61, 0.25), inset 0 1px 0 rgba(255,255,255,0.45);
     }
 
@@ -47,7 +47,6 @@
       padding: 12px 12px 76px;
     }
 
-    /* Semi-Glassmorphism Card */
     .card {
       background: var(--glass-bg);
       backdrop-filter: blur(12px);
@@ -71,8 +70,8 @@
       touch-action: manipulation;
     }
 
-    .doc-title { font-size: 1.3rem; font-weight: 900; color: var(--green-dark); line-height: 1.25; }
-    .doc-spec { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+    .doc-title { font-size: 1.28rem; font-weight: 900; color: var(--green-dark); line-height: 1.25; }
+    .doc-spec { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
 
     .doc-badge {
       display: inline-flex;
@@ -102,45 +101,81 @@
 
     .avatar-ring {
       position: relative;
-      width: 86px;
-      height: 86px;
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
       padding: 4px;
       background: linear-gradient(145deg, #22c55e, #15803d);
-      box-shadow: 0 10px 20px rgba(21, 128, 61, 0.22);
+      box-shadow: 0 12px 24px rgba(21, 128, 61, 0.24);
       flex-shrink: 0;
     }
     .avatar-circle {
       width: 100%; height: 100%; border-radius: 50%; background: #fff;
       display: flex; align-items: center; justify-content: center;
-      font-size: 2.3rem; overflow: hidden;
+      font-size: 2.7rem; overflow: hidden;
     }
-    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-circle img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transform: scale(1.06);
+      transform-origin: center top;
+    }
 
     .dot {
-      position: absolute; bottom: 3px; left: 3px;
-      width: 19px; height: 19px; border-radius: 50%;
+      position: absolute; bottom: 4px; left: 4px;
+      width: 21px; height: 21px; border-radius: 50%;
       background: #22c55e; border: 3px solid #fff;
+      z-index: 3;
     }
     .dot.busy { background: #f59e0b; }
     .dot.pause { background: #ef4444; }
 
-    /* EXACT SIMPLE DEPARTURE SIGNAL CARD (matching reference image) */
+    .steth-badge {
+      position: absolute;
+      bottom: -3px;
+      right: -3px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffffff, #dcfce7);
+      border: 2px solid #16a34a;
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 14px rgba(20, 83, 45, 0.22);
+      z-index: 4;
+    }
+
+    /* Signal Card linked to active page */
     .signal-card {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
       border-radius: 26px;
       padding: 16px 18px;
       box-shadow: 0 12px 28px rgba(20, 83, 45, 0.09);
       margin-bottom: 12px;
     }
-    .sig-heading {
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: #0f2c1f;
+    .sig-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       margin-bottom: 4px;
+    }
+    .sig-heading { font-size: 1.05rem; font-weight: 900; color: #0f2c1f; }
+    .sig-page-tag {
+      background: #eef6f1;
+      border: 1px solid #cce6d7;
+      color: var(--green-dark);
+      padding: 2px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
     }
     .sig-flow {
       display: flex;
@@ -157,39 +192,25 @@
       box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
     }
     .sig-dot.home { background: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18); }
-    .sig-divider {
-      height: 1px;
-      background: #e2e8f0;
-      margin: 12px 0;
-    }
-    .sig-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .sig-time {
-      font-size: 1.65rem;
-      font-weight: 900;
-      color: #0f2c1f;
-      line-height: 1.2;
-      margin-bottom: 6px;
-    }
+    .sig-dot.warn { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18); }
+    .sig-divider { height: 1px; background: #e2e8f0; margin: 12px 0; }
+    .sig-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .sig-time { font-size: 1.62rem; font-weight: 900; color: #0f2c1f; line-height: 1.2; margin-bottom: 6px; }
     .sig-capsule {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
       background: #eef6f1;
       border: 1px solid #d4e8dc;
       border-radius: 999px;
       padding: 5px 14px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 800;
       color: #14532d;
     }
     .sig-sep { color: #94a3b8; font-weight: 600; }
 
-    /* 3D Green Clock Circle on the left */
     .clock-3d {
       width: 72px; height: 72px;
       border-radius: 50%;
@@ -199,13 +220,7 @@
       display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
     }
-    .clock-face {
-      width: 100%; height: 100%;
-      border-radius: 50%;
-      background: #f0fdf4;
-      position: relative;
-      border: 2px solid #dcfce7;
-    }
+    .clock-face { width: 100%; height: 100%; border-radius: 50%; background: #f0fdf4; position: relative; border: 2px solid #dcfce7; }
     .clock-face::before {
       content: ''; position: absolute; left: 50%; top: 50%;
       width: 3px; height: 18px; background: #14532d; border-radius: 2px;
@@ -238,7 +253,6 @@
       color: #fff; border-color: #14532d; box-shadow: var(--shadow-btn);
     }
 
-    /* Compact Queue Direction Card */
     .dir-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .dir-pill {
       background: #dcfce7; border: 1px solid #86efac; color: var(--green-dark);
@@ -257,7 +271,6 @@
     .c-txt { font-size: 0.68rem; font-weight: 800; color: var(--text-muted); }
     .c-arr { color: var(--green-main); font-weight: 900; margin-bottom: 16px; flex-shrink: 0; }
 
-    /* Dates & Slots */
     .sec-title {
       font-size: 0.98rem; font-weight: 900; color: var(--green-dark);
       margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
@@ -280,7 +293,6 @@
     .slot-btn.selected { background: linear-gradient(145deg, #22c55e, #15803d); color: #fff; border-color: #14532d; }
     .slot-btn.booked { background: var(--red-soft); border-color: var(--red-border); color: var(--red-text); text-decoration: line-through; cursor: not-allowed; }
 
-    /* Form & Ticket */
     .field { margin-bottom: 10px; }
     label { display: block; font-size: 0.84rem; font-weight: 800; color: var(--green-dark); margin-bottom: 4px; }
     input, select {
@@ -303,10 +315,9 @@
     .t-row { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid #cce9d8; font-size: 0.86rem; }
     .t-row:last-child { border-bottom: none; }
 
-    /* Enhanced Surgery Page */
+    /* Surgery Page */
     .prog-bg { height: 11px; background: #dcfce7; border-radius: 999px; overflow: hidden; margin: 8px 0; }
     .prog-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #15803d); transition: width 0.25s; }
-
     .surg-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: rgba(255,255,255,0.92); border: 1.5px solid var(--border-green);
@@ -331,9 +342,7 @@
     .surg-badge.in { background: #fee2e2; color: #991b1b; }
     .surg-badge.done { background: #dcfce7; color: #166534; }
 
-    .tips-box {
-      background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 18px; padding: 12px 14px;
-    }
+    .tips-box { background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 18px; padding: 12px 14px; }
     .tips-box li { font-size: 0.84rem; font-weight: 700; color: var(--text-main); margin: 4px 16px 4px 0; }
 
     .admin-card { border: 2.5px solid var(--green-bright); }
@@ -367,13 +376,17 @@
       <div class="avatar-ring">
         <div id="avatarBox" class="avatar-circle">👨‍⚕️</div>
         <span id="docDot" class="dot"></span>
+        <span class="steth-badge" title="سماعة الطبيب"><i class="fa-solid fa-stethoscope"></i></span>
       </div>
     </header>
 
-    <!-- 2. SIMPLE DEPARTURE SIGNAL CARD (Exact match to reference image) -->
+    <!-- 2. Signal Card linked directly to the active page -->
     <section class="signal-card">
-      <div class="sig-heading">إشارة النزول</div>
-      <div id="sigFlowText" class="sig-flow">
+      <div class="sig-top-row">
+        <div class="sig-heading">إشارة النزول</div>
+        <span id="sigPageTag" class="sig-page-tag">كفر صقر</span>
+      </div>
+      <div class="sig-flow">
         <span id="sigDot" class="sig-dot"></span>
         <span id="sigAction">انزل الآن</span>
         <span style="color:#94a3b8;">←</span>
@@ -386,9 +399,9 @@
         <div>
           <div id="sigDuration" class="sig-time">ساعة و 20 دقيقة</div>
           <div class="sig-capsule">
-            <span>الدور الحالي: <strong id="currTurnVal">#12</strong></span>
+            <span id="sigMetric1">الدور الحالي: <strong id="currTurnVal">#12</strong></span>
             <span class="sig-sep">|</span>
-            <span>دورك: <strong id="mineTurnVal">#16</strong></span>
+            <span id="sigMetric2">دورك: <strong id="mineTurnVal">#16</strong></span>
           </div>
         </div>
         <div class="clock-3d" aria-hidden="true">
@@ -461,7 +474,7 @@
       </section>
     </main>
 
-    <!-- ENHANCED SURGERY VIEW -->
+    <!-- SURGERY VIEW -->
     <section id="surgeryView" class="hidden">
       <div class="card">
         <div class="sec-title">
@@ -472,7 +485,6 @@
         <p style="font-size:0.82rem; font-weight:700; color:var(--text-muted); margin-bottom:10px;">
           اضغط على أي حالة لتحديث مرحلتها أو استعرض ترتيب الدخول للموجات:
         </p>
-
         <div id="surgeryList"></div>
       </div>
 
@@ -488,15 +500,15 @@
       </div>
     </section>
 
-    <!-- HIDDEN ADMIN (5 taps on Doctor Card) -->
+    <!-- HIDDEN ADMIN -->
     <section id="adminCard" class="card admin-card hidden">
       <div class="sec-title">
-        <span>🔐 لوحة الإدارة المخفية</span>
+        <span>🔐 لوحة الإدارة المخفية (لـ <span id="admPageName">كفر صقر</span>)</span>
         <button type="button" id="closeAdmin" class="btn-outline">إغلاق</button>
       </div>
       <div class="stats-grid">
         <div class="stat-box">
-          <div class="stat-lbl">الدور الحالي بالعيادة</div>
+          <div class="stat-lbl">الدور الحالي بالصفحة</div>
           <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:6px;">
             <button type="button" id="admMinus" class="btn-outline">-</button>
             <strong id="admCurr" style="font-size:1.2rem;">#12</strong>
@@ -504,7 +516,7 @@
           </div>
         </div>
         <div class="stat-box">
-          <div class="stat-lbl">حالة الدكتور</div>
+          <div class="stat-lbl">حالة الدكتور بالصفحة</div>
           <select id="admDoc" style="margin-top:6px;">
             <option value="present">متواجد الآن</option>
             <option value="busy">ضغط مرتفع</option>
@@ -545,12 +557,12 @@
   <script>
     (function () {
       const WHATSAPP = '201026748871';
-      const PHOTO_KEY = 'dr_belal_photo_v3';
+      const PHOTO_KEY = 'dr_belal_photo_v4';
       const arDays = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
       const branches = {
-        kafr_saqr: { label: 'فرع كفر صقر • برج سند', days: [6, 1, 4] },
-        muqataa: { label: 'فرع المقاطعة • برج الأطباء', days: [0, 3] }
+        kafr_saqr: { short: 'كفر صقر', label: 'فرع كفر صقر • برج سند', days: [6, 1, 4] },
+        muqataa: { short: 'المقاطعة', label: 'فرع المقاطعة • برج الأطباء', days: [0, 3] }
       };
 
       const halfHourSlots = [
@@ -574,14 +586,15 @@
         page: 'kafr_saqr',
         dateISO: '',
         slot: '4:00 م',
-        currentTurn: 12,
-        yourTurn: 16,
         avgMins: 20,
-        followups: 2,
-        docState: 'present',
         patientName: 'مريم محمود',
         travelMins: 20,
         taps: 0,
+        pageState: {
+          kafr_saqr: { currentTurn: 12, yourTurn: 16, followups: 2, docState: 'present' },
+          muqataa:   { currentTurn: 7,  yourTurn: 11, followups: 1, docState: 'present' },
+          surgery:   { currentTurn: 1,  yourTurn: 3,  followups: 0, docState: 'present' }
+        },
         surgeries: [
           { name: 'عمر أحمد حسن', type: 'استئصال لوز ولحمية', wave: 'الموجة الأولى', stageIdx: 2 },
           { name: 'سلمى محمد علي', type: 'ترقيع طبلة أذن', wave: 'الموجة الأولى', stageIdx: 1 },
@@ -650,6 +663,8 @@
           state.dateISO = firstOpen ? firstOpen.iso : '';
           renderDates();
           renderSlots();
+        } else {
+          document.getElementById('branchLine').textContent = '🩺 غرفة العمليات • نظام الموجات';
         }
         render();
       }
@@ -722,6 +737,7 @@
           row.querySelector('button').addEventListener('click', () => {
             p.stageIdx = (p.stageIdx + 1) % surgeryStages.length;
             renderSurgeries();
+            render();
             toast(`تم تحديث حالة ${p.name} إلى: ${surgeryStages[p.stageIdx].label}`);
           });
           box.appendChild(row);
@@ -729,85 +745,129 @@
       }
 
       function render() {
-        const ahead = Math.max(0, state.yourTurn - state.currentTurn);
-        const factor = state.docState === 'busy' ? 1.2 : 1.0;
-        const waitMins = Math.round(ahead * state.avgMins * factor);
-        const leaveIn = Math.max(0, waitMins - state.travelMins);
-
-        document.getElementById('currTurnVal').textContent = `#${state.currentTurn}`;
-        document.getElementById('mineTurnVal').textContent = `#${state.yourTurn}`;
-        document.getElementById('admCurr').textContent = `#${state.currentTurn}`;
-        document.getElementById('sigDuration').textContent = formatHM(waitMins);
-
+        const ps = state.pageState[state.page];
         const sigDot = document.getElementById('sigDot');
         const sigAction = document.getElementById('sigAction');
         const sigSub = document.getElementById('sigSubText');
+        const sigPageTag = document.getElementById('sigPageTag');
 
-        if (leaveIn <= 10) {
-          sigDot.classList.remove('home');
-          sigAction.textContent = '🚶‍♂️ انزل الآن';
-          sigSub.textContent = 'دورك قرب جداً';
+        document.getElementById('admCurr').textContent = `#${ps.currentTurn}`;
+        document.getElementById('admDoc').value = ps.docState;
+        document.getElementById('admPageName').textContent =
+          state.page === 'surgery' ? 'العمليات' : branches[state.page].short;
+
+        sigDot.classList.remove('home', 'warn');
+
+        if (state.page === 'surgery') {
+          sigPageTag.textContent = 'العمليات';
+          const nextPending = state.surgeries.find(s => s.stageIdx < 2) || state.surgeries[0];
+          const st = surgeryStages[nextPending.stageIdx];
+          document.getElementById('sigDuration').textContent = nextPending.wave;
+          document.getElementById('sigMetric1').innerHTML = `الحالة: <strong>${nextPending.name}</strong>`;
+          document.getElementById('sigMetric2').innerHTML = `المرحلة: <strong>${st.label}</strong>`;
+
+          if (st.key === 'prep') {
+            sigDot.classList.add('warn');
+            sigAction.textContent = 'استعد للتحرك للتجهيز';
+            sigSub.textContent = '🩺 الحالة التالية قريبة';
+          } else if (st.key === 'in') {
+            sigAction.textContent = 'الحالة داخل العمليات';
+            sigSub.textContent = '✅ متابعة مباشرة للأهل';
+          } else {
+            sigDot.classList.add('home');
+            sigAction.textContent = 'خليك في البيت لسه بدري';
+            sigSub.textContent = '⏳ هننبّهك قبل التجهيز';
+          }
         } else {
-          sigDot.classList.add('home');
-          sigAction.textContent = 'انزل بعد ' + formatHM(leaveIn);
-          sigSub.textContent = '⏳🏠 خليك في البيت لسه بدري';
+          const b = branches[state.page];
+          sigPageTag.textContent = b.short;
+          const todayDay = new Date().getDay();
+          const isBranchDayToday = b.days.includes(todayDay);
+
+          const ahead = Math.max(0, ps.yourTurn - ps.currentTurn);
+          const factor = ps.docState === 'busy' ? 1.2 : 1.0;
+          const waitMins = Math.round(ahead * state.avgMins * factor);
+          const leaveIn = Math.max(0, waitMins - state.travelMins);
+
+          document.getElementById('sigDuration').textContent = formatHM(waitMins);
+          document.getElementById('sigMetric1').innerHTML = `الدور الحالي: <strong id="currTurnVal">#${ps.currentTurn}</strong>`;
+          document.getElementById('sigMetric2').innerHTML = `دورك: <strong id="mineTurnVal">#${ps.yourTurn}</strong>`;
+
+          if (!isBranchDayToday) {
+            sigDot.classList.add('warn');
+            sigAction.textContent = `اليوم ليس يوم ${b.short}`;
+            sigSub.textContent = '📅 اختر يوماً متاحاً من الجدول';
+          } else if (leaveIn <= 10) {
+            sigAction.textContent = '🚶‍♂️ انزل الآن';
+            sigSub.textContent = 'دورك قرب جداً';
+          } else {
+            sigDot.classList.add('home');
+            sigAction.textContent = 'انزل بعد ' + formatHM(leaveIn);
+            sigSub.textContent = '⏳🏠 خليك في البيت لسه بدري';
+          }
         }
 
         const dot = document.getElementById('docDot');
         const badge = document.getElementById('docBadge');
         dot.classList.remove('busy', 'pause');
         badge.classList.remove('busy', 'pause');
-        if (state.docState === 'busy') {
+        if (ps.docState === 'busy') {
           dot.classList.add('busy'); badge.classList.add('busy'); badge.textContent = '🟡 ضغط مرتفع';
-        } else if (state.docState === 'pause') {
+        } else if (ps.docState === 'pause') {
           dot.classList.add('pause'); badge.classList.add('pause'); badge.textContent = '🔴 استراحة مؤقتة';
         } else {
           badge.textContent = '🟢 متواجد الآن';
         }
 
-        const strip = document.getElementById('queueStrip');
-        strip.innerHTML = '';
-        const end = Math.max(state.yourTurn + 1, state.currentTurn + 4);
-        for (let n = state.currentTurn; n <= end; n++) {
-          const isNow = n === state.currentTurn;
-          const isMine = n === state.yourTurn;
-          const item = document.createElement('div');
-          item.className = 'c-item';
-          item.innerHTML = `<div class="c-ball ${isNow ? 'now' : ''} ${isMine ? 'mine' : ''}">#${n}</div><div class="c-txt">${isNow ? 'الآن' : isMine ? 'دورك' : 'منتظر'}</div>`;
-          strip.appendChild(item);
+        if (state.page !== 'surgery') {
+          const strip = document.getElementById('queueStrip');
+          strip.innerHTML = '';
+          const end = Math.max(ps.yourTurn + 1, ps.currentTurn + 4);
+          for (let n = ps.currentTurn; n <= end; n++) {
+            const isNow = n === ps.currentTurn;
+            const isMine = n === ps.yourTurn;
+            const item = document.createElement('div');
+            item.className = 'c-item';
+            item.innerHTML = `<div class="c-ball ${isNow ? 'now' : ''} ${isMine ? 'mine' : ''}">#${n}</div><div class="c-txt">${isNow ? 'الآن' : isMine ? 'دورك' : 'منتظر'}</div>`;
+            strip.appendChild(item);
 
-          if (n - state.currentTurn === 1 && state.followups > 0) {
-            const a1 = document.createElement('span'); a1.className = 'c-arr'; a1.textContent = '◀'; strip.appendChild(a1);
-            const m = document.createElement('div'); m.className = 'c-item';
-            m.innerHTML = `<div class="c-ball m">م-1</div><div class="c-txt">متابعة</div>`;
-            strip.appendChild(m);
+            if (n - ps.currentTurn === 1 && ps.followups > 0) {
+              const a1 = document.createElement('span'); a1.className = 'c-arr'; a1.textContent = '◀'; strip.appendChild(a1);
+              const m = document.createElement('div'); m.className = 'c-item';
+              m.innerHTML = `<div class="c-ball m">م-1</div><div class="c-txt">متابعة</div>`;
+              strip.appendChild(m);
+            }
+            if (n < end) {
+              const a2 = document.createElement('span'); a2.className = 'c-arr'; a2.textContent = '◀'; strip.appendChild(a2);
+            }
           }
-          if (n < end) {
-            const a2 = document.createElement('span'); a2.className = 'c-arr'; a2.textContent = '◀'; strip.appendChild(a2);
-          }
+
+          const bKey = state.page;
+          const ahead = Math.max(0, ps.yourTurn - ps.currentTurn);
+          const waitMins = Math.round(ahead * state.avgMins * (ps.docState === 'busy' ? 1.2 : 1.0));
+          const leaveIn = Math.max(0, waitMins - state.travelMins);
+          const leaveText = leaveIn === 0 ? 'الآن مناسب للنزول' : `حوالي ${clockPlus(leaveIn)}`;
+
+          document.getElementById('tBranch').textContent = branches[bKey].label;
+          document.getElementById('tDate').textContent = state.dateISO || '--';
+          document.getElementById('tSlot').textContent = state.slot;
+          document.getElementById('tMine').textContent = `#${ps.yourTurn}`;
+          document.getElementById('tCurr').textContent = `#${ps.currentTurn}`;
+          document.getElementById('tLeave').textContent = leaveText;
+
+          const msg = [
+            'تذكرة حجز — عيادة د. بلال حسن الحسيني',
+            `العيادة: ${branches[bKey].label}`,
+            `المريض: ${state.patientName}`,
+            `التاريخ: ${state.dateISO}`,
+            `الموعد: ${state.slot}`,
+            `الدور: #${ps.yourTurn} (الحالي: #${ps.currentTurn})`,
+            `النزول التقديري: ${leaveText}`
+          ].join('\n');
+
+          document.getElementById('waLink').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+          window.__msg = msg;
         }
-
-        const bKey = state.page === 'muqataa' ? 'muqataa' : 'kafr_saqr';
-        const leaveText = leaveIn === 0 ? 'الآن مناسب للنزول' : `حوالي ${clockPlus(leaveIn)}`;
-        document.getElementById('tBranch').textContent = branches[bKey].label;
-        document.getElementById('tDate').textContent = state.dateISO || '--';
-        document.getElementById('tSlot').textContent = state.slot;
-        document.getElementById('tMine').textContent = `#${state.yourTurn}`;
-        document.getElementById('tCurr').textContent = `#${state.currentTurn}`;
-        document.getElementById('tLeave').textContent = leaveText;
-
-        const msg = [
-          'تذكرة حجز — عيادة د. بلال حسن الحسيني',
-          `العيادة: ${branches[bKey].label}`,
-          `المريض: ${state.patientName}`,
-          `التاريخ: ${state.dateISO}`,
-          `الموعد: ${state.slot}`,
-          `الدور: #${state.yourTurn} (الحالي: #${state.currentTurn})`,
-          `النزول التقديري: ${leaveText}`
-        ].join('\n');
-
-        document.getElementById('waLink').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
-        window.__msg = msg;
 
         renderSurgeries();
       }
@@ -822,9 +882,10 @@
 
         document.getElementById('bookingForm').addEventListener('submit', e => {
           e.preventDefault();
+          const ps = state.pageState[state.page];
           state.patientName = document.getElementById('pName').value.trim() || 'ضيف العيادة';
           state.travelMins = Math.max(5, parseInt(document.getElementById('pTravel').value, 10) || 20);
-          state.yourTurn = state.currentTurn + 4;
+          ps.yourTurn = ps.currentTurn + 4;
           render();
           toast('تم تحديث الحجز والتذكرة');
         });
@@ -848,13 +909,26 @@
 
         document.getElementById('closeAdmin').addEventListener('click', () => document.getElementById('adminCard').classList.add('hidden'));
         document.getElementById('admPlus').addEventListener('click', () => {
-          state.currentTurn += 1;
-          if (state.yourTurn <= state.currentTurn) state.yourTurn = state.currentTurn + 3;
+          const ps = state.pageState[state.page];
+          ps.currentTurn += 1;
+          if (ps.yourTurn <= ps.currentTurn) ps.yourTurn = ps.currentTurn + 3;
           render();
         });
-        document.getElementById('admMinus').addEventListener('click', () => { state.currentTurn = Math.max(1, state.currentTurn - 1); render(); });
-        document.getElementById('admDoc').addEventListener('change', e => { state.docState = e.target.value; render(); });
-        document.getElementById('admAddM').addEventListener('click', () => { state.followups += 1; render(); toast(`تمت إضافة متابعة (م-${state.followups})`); });
+        document.getElementById('admMinus').addEventListener('click', () => {
+          const ps = state.pageState[state.page];
+          ps.currentTurn = Math.max(1, ps.currentTurn - 1);
+          render();
+        });
+        document.getElementById('admDoc').addEventListener('change', e => {
+          state.pageState[state.page].docState = e.target.value;
+          render();
+        });
+        document.getElementById('admAddM').addEventListener('click', () => {
+          const ps = state.pageState[state.page];
+          ps.followups += 1;
+          render();
+          toast(`تمت إضافة متابعة (م-${ps.followups})`);
+        });
         document.getElementById('admToggleDate').addEventListener('click', () => {
           if (!state.dateISO) return;
           if (lockedDates.has(state.dateISO)) { lockedDates.delete(state.dateISO); toast('تم فتح اليوم'); }
@@ -871,6 +945,7 @@
           document.getElementById('newSurgName').value = '';
           document.getElementById('newSurgType').value = '';
           renderSurgeries();
+          render();
           toast('تمت إضافة المريض لكشف العمليات');
         });
 
