@@ -10,13 +10,15 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     :root {
-      --bg-page: #edf7f1;
+      --bg-page: #e9f5ee;
       --bg-card: #ffffff;
-      --bg-soft: #e8f5ee;
-      --bg-mint: #d1fae5;
+      --bg-soft: #eef8f2;
+      --bg-mint: #dcfce7;
+      --bg-sky: #e3f2fd;
+      --border-sky: #b6dcf6;
+      --border-green: #cce6d7;
       --text-main: #0f2c1f;
       --text-muted: #4b695b;
-      --border-soft: #cce6d7;
       --green-dark: #14532d;
       --green-main: #15803d;
       --green-bright: #16a34a;
@@ -25,449 +27,360 @@
       --red-text: #991b1b;
       --amber-soft: #fef3c7;
       --amber-border: #fcd34d;
-      --blue-soft: #e0f2fe;
-      --blue-border: #7dd3fc;
-      --shadow-3d: 0 12px 28px rgba(20, 83, 45, 0.1), 0 3px 6px rgba(20, 83, 45, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      --shadow-btn: 0 6px 16px rgba(22, 163, 74, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      --shadow-card: 0 10px 26px rgba(20, 83, 45, 0.09), 0 2px 6px rgba(20, 83, 45, 0.04);
+      --shadow-btn: 0 7px 18px rgba(21, 128, 61, 0.25), inset 0 1px 0 rgba(255,255,255,0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Cairo', sans-serif;
-      background: radial-gradient(circle at top right, #e2f5ea 0%, #f4fbf7 52%, #e9f6ee 100%);
+      background: linear-gradient(180deg, #e5f3ea 0%, #f5fbf7 45%, #e8f4ed 100%);
       color: var(--text-main);
-      line-height: 1.65;
+      line-height: 1.6;
       min-height: 100vh;
     }
 
     .app {
-      max-width: 960px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 14px 12px 80px;
+      padding: 12px 12px 76px;
     }
 
-    /* Top Clinic Header with Doctor Photo (5 taps opens hidden admin) */
-    .hero-card {
-      background: linear-gradient(180deg, #ffffff 0%, #f7fcf9 100%);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 28px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow-3d);
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-green);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 12px;
+    }
+
+    /* Doctor Header Card */
+    .doc-card {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .doctor-identity {
-      display: flex;
-      align-items: center;
-      gap: 14px;
+      gap: 12px;
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
     }
 
-    .doc-avatar-wrap {
-      position: relative;
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, #22c55e, #15803d);
-      box-shadow: 0 10px 22px rgba(21, 128, 61, 0.24);
-      flex-shrink: 0;
-    }
-
-    .doc-avatar {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #e8f5ee;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      color: var(--green-dark);
-      overflow: hidden;
-      border: 2.5px solid #ffffff;
-    }
-
-    .doc-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .status-dot {
-      position: absolute;
-      bottom: 4px;
-      left: 4px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #22c55e;
-      border: 3px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    }
-
-    .status-dot.busy { background: #f59e0b; }
-    .status-dot.pause { background: #ef4444; }
-
-    .doc-name {
-      font-size: 1.24rem;
+    .doc-title {
+      font-size: 1.35rem;
       font-weight: 900;
       color: var(--green-dark);
-      line-height: 1.3;
+      line-height: 1.25;
     }
 
     .doc-spec {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text-muted);
+      margin-top: 2px;
     }
 
-    .doc-status-pill {
+    .doc-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 6px;
-      padding: 3px 12px;
-      border-radius: 999px;
+      margin-top: 8px;
       background: var(--bg-mint);
       border: 1px solid #86efac;
       color: var(--green-dark);
-      font-size: 0.78rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
       font-weight: 800;
     }
 
-    .doc-status-pill.busy {
-      background: var(--amber-soft);
-      border-color: var(--amber-border);
-      color: #92400e;
-    }
+    .doc-badge.busy { background: var(--amber-soft); border-color: var(--amber-border); color: #92400e; }
+    .doc-badge.pause { background: var(--red-soft); border-color: var(--red-border); color: var(--red-text); }
 
-    .doc-status-pill.pause {
-      background: var(--red-soft);
-      border-color: var(--red-border);
-      color: var(--red-text);
-    }
-
-    /* 3D Timer & Departure Signal Card */
-    .timer-card {
-      background: linear-gradient(145deg, #dcfce7 0%, #f0fdf4 100%);
-      border: 2px solid #86efac;
-      border-radius: 26px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow-3d);
-      margin-bottom: 14px;
-    }
-
-    .timer-card.state-home {
-      background: linear-gradient(145deg, #e0f2fe 0%, #f0f9ff 100%);
-      border-color: var(--blue-border);
-    }
-
-    .timer-card.state-prep {
-      background: linear-gradient(145deg, #fef3c7 0%, #fffbeb 100%);
-      border-color: var(--amber-border);
-    }
-
-    .timer-top {
+    .doc-meta {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-main);
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      gap: 2px;
     }
 
-    .timer-main-text {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .clock-3d {
-      width: 58px;
-      height: 58px;
+    .avatar-ring {
+      position: relative;
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
-      background: linear-gradient(145deg, #ffffff, #d1fae5);
-      border: 2px solid #4ade80;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.7rem;
-      box-shadow: 0 8px 16px rgba(21, 128, 61, 0.16);
+      padding: 4px;
+      background: linear-gradient(145deg, #22c55e, #15803d);
+      box-shadow: 0 10px 20px rgba(21, 128, 61, 0.22);
       flex-shrink: 0;
     }
 
-    .signal-title {
-      font-size: 1.08rem;
+    .avatar-circle {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      overflow: hidden;
+    }
+
+    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+    .dot {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 3px solid #ffffff;
+    }
+    .dot.busy { background: #f59e0b; }
+    .dot.pause { background: #ef4444; }
+
+    /* Signal & Timer Card (Compact & Neat) */
+    .signal-card {
+      background: linear-gradient(180deg, #e7f3fb 0%, #f3f9fd 100%);
+      border: 1.5px solid var(--border-sky);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 12px;
+    }
+
+    .signal-card.soon { background: linear-gradient(180deg, #fef9e7 0%, #fffdf5 100%); border-color: var(--amber-border); }
+    .signal-card.now { background: linear-gradient(180deg, #e7faee 0%, #f5fdf8 100%); border-color: #86efac; }
+
+    .signal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .signal-headline {
+      font-size: 1.15rem;
       font-weight: 900;
       color: var(--text-main);
     }
 
-    .signal-readable {
-      font-size: 1.45rem;
+    .signal-duration {
+      font-size: 1.48rem;
       font-weight: 900;
       color: var(--green-dark);
       line-height: 1.2;
     }
 
-    .signal-sub {
+    .signal-note {
       font-size: 0.84rem;
       font-weight: 700;
       color: var(--text-muted);
     }
 
-    .eta-box {
+    .clock-badge {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
       background: #ffffff;
-      border: 1.5px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 10px 16px;
-      text-align: center;
-      box-shadow: inset 0 2px 6px rgba(20, 83, 45, 0.05);
-      min-width: 140px;
+      border: 3px solid #4ade80;
+      box-shadow: 0 8px 16px rgba(21, 128, 61, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      flex-shrink: 0;
     }
 
-    .eta-val {
-      font-size: 1.32rem;
-      font-weight: 900;
-      color: var(--green-dark);
-    }
-
-    .mini-row {
+    .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 8px;
-      margin-top: 12px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
 
-    .mini-pill {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid var(--border-soft);
-      border-radius: 15px;
-      padding: 8px 10px;
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid #d9e9f2;
+      border-radius: 18px;
+      padding: 10px 12px;
       text-align: center;
-      box-shadow: 0 4px 10px rgba(20, 83, 45, 0.05);
+      box-shadow: 0 4px 10px rgba(15, 44, 31, 0.04);
     }
 
-    .mini-lbl {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--text-muted);
-    }
+    .stat-box.wide { grid-column: 1 / -1; }
+    .stat-lbl { font-size: 0.8rem; font-weight: 800; color: var(--text-muted); }
+    .stat-val { font-size: 1.38rem; font-weight: 900; color: var(--green-dark); }
 
-    .mini-val {
-      font-size: 1.08rem;
-      font-weight: 900;
-      color: var(--green-dark);
-    }
-
-    /* 3D Page Switcher Pills (Kafr Saqr / Al-Muqata'a / Surgery) */
-    .nav-pills {
+    /* 3 Tabs */
+    .tabs-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    .nav-pill {
-      border: 1.5px solid var(--border-soft);
-      background: linear-gradient(180deg, #ffffff 0%, #eff8f3 100%);
+    .tab-btn {
+      border: 1.5px solid var(--border-green);
+      background: #ffffff;
       color: var(--green-dark);
       font-family: 'Cairo', sans-serif;
       font-weight: 900;
       font-size: 0.9rem;
-      padding: 12px 10px;
+      padding: 11px 8px;
       border-radius: 999px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: 0 6px 14px rgba(20, 83, 45, 0.08), inset 0 1px 0 #ffffff;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 14px rgba(20, 83, 45, 0.07);
       touch-action: manipulation;
     }
 
-    .nav-pill:active {
-      transform: translateY(1px);
-    }
-
-    .nav-pill.active {
+    .tab-btn.active {
       background: linear-gradient(145deg, #22c55e, #15803d);
       color: #ffffff;
       border-color: #14532d;
       box-shadow: var(--shadow-btn);
     }
 
-    /* General 3D Cards */
-    .card {
-      background: linear-gradient(180deg, #ffffff 0%, #fafdfb 100%);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 26px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow-3d);
-      margin-bottom: 14px;
+    /* Compact Queue Direction Card */
+    .dir-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .card-title {
-      font-size: 1.04rem;
+    .dir-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-mint);
+      border: 1px solid #86efac;
+      color: var(--green-dark);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .circles-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 2px 8px;
+    }
+
+    .c-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .c-ball {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #f3faf5;
+      border: 2px solid #b7dec7;
+      color: var(--green-dark);
+      font-weight: 900;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .c-ball.now {
+      background: linear-gradient(145deg, #22c55e, #15803d);
+      color: #ffffff;
+      border-color: #14532d;
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.28);
+    }
+
+    .c-ball.mine { background: #ffffff; border: 2.5px solid #16a34a; }
+    .c-ball.m { background: var(--amber-soft); border-color: #f59e0b; color: #92400e; font-size: 0.85rem; }
+    .c-txt { font-size: 0.68rem; font-weight: 800; color: var(--text-muted); }
+    .c-arr { color: var(--green-main); font-weight: 900; margin-bottom: 16px; flex-shrink: 0; }
+
+    /* Dates Strip (Week / Month ahead) */
+    .sec-title {
+      font-size: 0.98rem;
       font-weight: 900;
       color: var(--green-dark);
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 6px;
     }
 
-    /* Queue Track with 3D Circles & Right-Directed Ray */
-    .ray-badge {
-      display: inline-flex;
-      align-items: center;
+    .dates-strip {
+      display: flex;
       gap: 7px;
-      background: var(--bg-mint);
-      border: 1px solid #4ade80;
-      color: var(--green-dark);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 900;
-    }
-
-    .queue-circles {
-      display: flex;
-      align-items: center;
-      gap: 10px;
       overflow-x: auto;
-      padding: 10px 4px 12px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .q-circle-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .q-circle {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #ffffff, #e6f4ec);
-      border: 2.5px solid #b9dec8;
-      color: var(--green-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.08rem;
-      font-weight: 900;
-      box-shadow: 0 8px 16px rgba(20, 83, 45, 0.08), inset 0 2px 3px #ffffff;
-    }
-
-    .q-circle.now {
-      background: linear-gradient(145deg, #22c55e, #15803d);
-      color: #ffffff;
-      border-color: #14532d;
-      box-shadow: 0 10px 20px rgba(22, 163, 74, 0.3);
-    }
-
-    .q-circle.mine {
-      background: #ffffff;
-      border: 3px solid #16a34a;
-      color: #15803d;
-    }
-
-    .q-circle.m-track {
-      background: linear-gradient(145deg, #fef3c7, #fde68a);
-      border-color: #f59e0b;
-      color: #92400e;
-    }
-
-    .q-cap {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--text-muted);
-    }
-
-    .q-connector {
-      color: var(--green-main);
-      font-weight: 900;
-      font-size: 1.05rem;
-      margin-bottom: 18px;
-      flex-shrink: 0;
-    }
-
-    /* Days & Time Slots (No duplicate hours) */
-    .days-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .day-btn {
-      border: 1.5px solid var(--border-soft);
-      background: linear-gradient(180deg, #ffffff, #eff8f3);
+    .date-chip {
+      min-width: 86px;
+      border: 1.5px solid var(--border-green);
+      background: var(--bg-soft);
       color: var(--green-dark);
       border-radius: 14px;
-      padding: 10px 8px;
+      padding: 7px 8px;
       font-family: 'Cairo', sans-serif;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.78rem;
+      text-align: center;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(20, 83, 45, 0.06);
+      flex-shrink: 0;
       touch-action: manipulation;
     }
 
-    .day-btn.active {
+    .date-chip.active {
       background: linear-gradient(145deg, #22c55e, #15803d);
       color: #ffffff;
       border-color: #14532d;
-      box-shadow: var(--shadow-btn);
     }
 
-    .day-btn.closed {
+    .date-chip.closed {
       background: var(--red-soft);
       border-color: var(--red-border);
       color: var(--red-text);
       text-decoration: line-through;
       cursor: not-allowed;
-      box-shadow: none;
     }
 
+    /* Slots Grid (Every 30 mins: 4:00, 4:30, 5:00...) */
     .slots-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
-      gap: 8px;
-      margin-top: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+      gap: 7px;
     }
 
     .slot-btn {
-      border: 1.5px solid var(--border-soft);
+      border: 1.5px solid var(--border-green);
       background: #ffffff;
       color: var(--green-dark);
-      border-radius: 13px;
-      padding: 9px 6px;
+      border-radius: 12px;
+      padding: 8px 4px;
       font-family: 'Cairo', sans-serif;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
-      box-shadow: 0 3px 8px rgba(20, 83, 45, 0.05);
       touch-action: manipulation;
     }
 
@@ -483,371 +396,244 @@
       color: var(--red-text);
       text-decoration: line-through;
       cursor: not-allowed;
-      box-shadow: none;
     }
 
-    /* Booking & Ticket */
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
-      gap: 14px;
-    }
-
-    .field {
-      margin-bottom: 10px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--green-dark);
-      margin-bottom: 4px;
-    }
-
+    /* Form & Ticket */
+    .field { margin-bottom: 10px; }
+    label { display: block; font-size: 0.84rem; font-weight: 800; color: var(--green-dark); margin-bottom: 4px; }
     input, select {
       width: 100%;
       padding: 10px 12px;
       border-radius: 13px;
-      border: 1.5px solid var(--border-soft);
-      background: #ffffff;
-      color: var(--text-main);
+      border: 1.5px solid var(--border-green);
       font-family: 'Cairo', sans-serif;
       font-size: 0.9rem;
       font-weight: 600;
       outline: none;
     }
 
-    input:focus, select:focus {
-      border-color: var(--green-bright);
-    }
-
-    .btn-primary {
+    .btn-green {
       width: 100%;
       border: none;
       border-radius: 14px;
-      padding: 12px 15px;
+      padding: 11px 14px;
       background: linear-gradient(145deg, #22c55e, #15803d);
       color: #ffffff;
       font-family: 'Cairo', sans-serif;
       font-weight: 900;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      box-shadow: var(--shadow-btn);
+      gap: 7px;
       text-decoration: none;
-      touch-action: manipulation;
+      box-shadow: var(--shadow-btn);
     }
 
     .btn-outline {
       border: 1.5px solid var(--green-bright);
       background: #ffffff;
       color: var(--green-dark);
-      border-radius: 13px;
-      padding: 9px 13px;
+      border-radius: 12px;
+      padding: 9px 12px;
       font-family: 'Cairo', sans-serif;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      touch-action: manipulation;
     }
 
     .ticket {
       background: var(--bg-soft);
       border: 2px dashed #4ade80;
-      border-radius: 20px;
+      border-radius: 18px;
       padding: 14px;
+      margin-top: 10px;
     }
 
     .t-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       gap: 8px;
-      padding: 6px 0;
-      border-bottom: 1px solid #cde9d8;
+      padding: 5px 0;
+      border-bottom: 1px solid #cce9d8;
       font-size: 0.86rem;
     }
-
     .t-row:last-child { border-bottom: none; }
 
-    /* Surgery Page */
-    .progress-bg {
-      height: 12px;
-      background: #dcfce7;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 8px 0;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #22c55e, #15803d);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .waves-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 10px;
-      margin: 12px 0;
-    }
-
-    .wave-box {
-      background: var(--bg-soft);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 12px;
-    }
-
-    .stages-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 8px;
-      margin-top: 8px;
-    }
-
+    /* Surgery */
+    .prog-bg { height: 11px; background: #dcfce7; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #15803d); }
+    .stages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 7px; margin-top: 8px; }
     .stage-btn {
+      border: 1.5px solid var(--border-green);
       background: var(--bg-soft);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 10px 8px;
-      text-align: center;
+      border-radius: 12px;
+      padding: 9px 6px;
       font-family: 'Cairo', sans-serif;
-      font-size: 0.82rem;
       font-weight: 800;
+      font-size: 0.8rem;
       cursor: pointer;
-      touch-action: manipulation;
     }
+    .stage-btn.active { background: linear-gradient(145deg, #22c55e, #15803d); color: #ffffff; }
 
-    .stage-btn.active {
-      background: linear-gradient(145deg, #22c55e, #15803d);
-      color: #ffffff;
-      border-color: #14532d;
-    }
-
-    /* Hidden Admin Console */
-    .admin-panel {
-      background: #ffffff;
-      border: 2.5px solid var(--green-bright);
-      border-radius: 26px;
-      padding: 18px;
-      box-shadow: 0 16px 36px rgba(20, 83, 45, 0.16);
-      margin-top: 16px;
-    }
-
-    .admin-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-    }
-
+    /* Hidden Admin */
+    .admin-card { border: 2.5px solid var(--green-bright); }
     .hidden { display: none !important; }
 
     .toast {
       position: fixed;
-      bottom: 18px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--green-dark);
       color: #ffffff;
-      padding: 10px 18px;
+      padding: 9px 18px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 800;
       z-index: 999;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
-      max-width: 92vw;
-      text-align: center;
+      transition: opacity 0.2s;
     }
-
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
   <div class="app">
-    <!-- Top Header with Doctor Photo (5 taps on identity opens hidden Admin Console) -->
-    <header class="hero-card">
-      <div id="brandTap" class="doctor-identity" title="اضغط 5 مرات لفتح لوحة الإدارة">
-        <div class="doc-avatar-wrap">
-          <div id="doctorAvatar" class="doc-avatar">👨‍⚕️</div>
-          <span id="doctorDot" class="status-dot"></span>
-        </div>
-        <div>
-          <div class="doc-name">د. بلال حسن الحسيني</div>
-          <div class="doc-spec">أخصائي جراحات ومناظير الأنف والأذن والحنجرة</div>
-          <div id="docStatusBadge" class="doc-status-pill">🟢 متواجد الآن</div>
+    <!-- 1. Doctor Header Card (5 taps opens hidden admin) -->
+    <header id="docCard" class="card doc-card" title="اضغط 5 مرات لفتح لوحة الإدارة">
+      <div>
+        <div class="doc-title">د. بلال حسن الحسيني</div>
+        <div class="doc-spec">أخصائي جراحات ومناظير الأنف والأذن والحنجرة</div>
+        <div id="docBadge" class="doc-badge">🟢 متواجد الآن</div>
+        <div class="doc-meta">
+          <span id="branchLine">🏥 فرع كفر صقر • برج سند</span>
+          <span dir="ltr">📞 01026748871</span>
         </div>
       </div>
 
-      <div style="font-size:0.84rem; font-weight:800; color:var(--text-muted); text-align:left;">
-        <div id="activeBranchText" style="color:var(--green-dark);">🏥 فرع كفر صقر • برج سند</div>
-        <div dir="ltr" style="margin-top:2px;">📞 01026748871</div>
+      <div class="avatar-ring">
+        <div id="avatarBox" class="avatar-circle">👨‍⚕️</div>
+        <span id="docDot" class="dot"></span>
       </div>
     </header>
 
-    <!-- Top Timer & Departure Signal (Visible immediately without scrolling) -->
-    <section id="timerCard" class="timer-card state-home">
-      <div class="timer-top">
-        <div class="timer-main-text">
-          <div id="timerIcon" class="clock-3d">🏠</div>
-          <div>
-            <div id="signalHeadline" class="signal-title">خليك في البيت لسه بدري على النزول</div>
-            <div id="signalReadable" class="signal-readable">ساعة و20 دقيقة</div>
-            <div id="signalSub" class="signal-sub">هنجيبلك إشارة خضراء امتى تتحرك عشان ما تنتظرش كتير</div>
-          </div>
+    <!-- 2. Signal & Timer Card (Compact, Clock Icon, Hours & Minutes) -->
+    <section id="signalCard" class="signal-card">
+      <div class="signal-top">
+        <div>
+          <div id="signalTitle" class="signal-headline">خليك في البيت لسه بدري على النزول</div>
+          <div id="signalDuration" class="signal-duration">ساعة و20 دقيقة</div>
+          <div id="signalNote" class="signal-note">هنبلّغك بإشارة خضراء واضحة لما يقرب دورك</div>
         </div>
-
-        <div class="eta-box">
-          <div style="font-size:0.74rem; font-weight:800; color:var(--text-muted);">الوقت التقديري لدخولك</div>
-          <div id="etaClock" class="eta-val">--:--</div>
-        </div>
+        <div id="signalClock" class="clock-badge">🕒</div>
       </div>
 
-      <div class="mini-row">
-        <div class="mini-pill">
-          <div class="mini-lbl">الدور الحالي</div>
-          <div id="statCurr" class="mini-val">#12</div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-lbl">الوقت التقديري لدخولك</div>
+          <div id="etaClock" class="stat-val">--:--</div>
         </div>
-        <div class="mini-pill">
-          <div class="mini-lbl">رقم دورك</div>
-          <div id="statMine" class="mini-val">#16</div>
+        <div class="stat-box">
+          <div class="stat-lbl">الدور الحالي</div>
+          <div id="currTurnVal" class="stat-val">#12</div>
         </div>
-        <div class="mini-pill">
-          <div class="mini-lbl">متابعة عملية (م)</div>
-          <div id="statFollowups" class="mini-val" style="color:#b45309;">م-1، م-2</div>
+        <div class="stat-box">
+          <div class="stat-lbl">رقم دورك</div>
+          <div id="mineTurnVal" class="stat-val">#16</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">متابعة عملية (م)</div>
+          <div id="followupsVal" class="stat-val" style="color:#b45309;">م-1، م-2</div>
         </div>
       </div>
     </section>
 
-    <!-- 3 Main Pages Navigation (Kafr Saqr / Al-Muqata'a / Surgery) -->
-    <nav class="nav-pills" aria-label="التنقل بين الصفحات">
-      <button type="button" id="navKafr" class="nav-pill active">🏥 كفر صقر</button>
-      <button type="button" id="navMuqataa" class="nav-pill">🏥 المقاطعة</button>
-      <button type="button" id="navSurgery" class="nav-pill">🩺 العمليات</button>
+    <!-- 3. Three Pages Navigation -->
+    <nav class="tabs-row">
+      <button type="button" id="tabKafr" class="tab-btn active">🏥 كفر صقر</button>
+      <button type="button" id="tabMuqataa" class="tab-btn">🏥 المقاطعة</button>
+      <button type="button" id="tabSurgery" class="tab-btn">🩺 العمليات</button>
     </nav>
 
-    <!-- CLINIC PAGE -->
+    <!-- CLINIC VIEW -->
     <main id="clinicView">
-      <!-- Queue Flow Map -->
+      <!-- Compact Queue Direction Card -->
       <section class="card">
-        <div class="card-title">
-          <span>🧭 اتجاه حركة الدور</span>
-          <span class="ray-badge">من اليسار لليمين ➡️</span>
+        <div class="dir-head">
+          <span class="sec-title" style="margin:0;">اتجاه حركة الدور</span>
+          <span class="dir-pill">من اليسار لليمين ➡️</span>
         </div>
-        <div id="queueTrack" class="queue-circles"></div>
+        <div id="queueStrip" class="circles-strip"></div>
       </section>
 
-      <!-- Available Days & Single Unique Time Slots (4:00 PM - 12:00 AM) -->
+      <!-- Dates (up to 30 days ahead) + Half-Hour Slots (4:00, 4:30, 5:00...) -->
       <section class="card">
-        <div class="card-title">
-          <span>📅 أيام العيادة وأوقات الحجز</span>
-          <span style="font-size:0.78rem; font-weight:800; color:var(--red-text);">🟥 المشطوب بالأحمر محجوز أو مقفول</span>
+        <div class="sec-title">
+          <span>📅 تواريخ وأوقات الحجز (كل 30 دقيقة)</span>
+          <span style="font-size:0.78rem; color:var(--red-text);">🟥 المشطوب محجوز أو مقفول</span>
         </div>
 
-        <div id="daysGrid" class="days-grid"></div>
-
-        <div style="font-size:0.86rem; font-weight:800; color:var(--green-dark); margin-top:6px;">
-          🕒 اختر وقت متاح (كل ساعة تظهر مرة واحدة فقط من 4:00 م إلى 12:00 ص):
-        </div>
+        <div id="datesStrip" class="dates-strip"></div>
         <div id="slotsGrid" class="slots-grid"></div>
       </section>
 
-      <!-- Quick Booking & WhatsApp Ticket -->
-      <section class="two-col">
-        <div class="card">
-          <div class="card-title"><span>📝 بيانات الحجز السريع</span></div>
-          <form id="bookingForm">
-            <div class="field">
-              <label for="pName">اسم المريض</label>
-              <input id="pName" type="text" placeholder="مثال: مريم محمود" required />
-            </div>
-            <div class="field">
-              <label for="pPhone">رقم الموبايل</label>
-              <input id="pPhone" type="tel" placeholder="010xxxxxxxx" required />
-            </div>
-            <div class="field">
-              <label for="pDate">التاريخ (يدعم الحجز قبلها بأيام أو أسبوع)</label>
-              <input id="pDate" type="date" />
-            </div>
-            <div class="field">
-              <label for="pTravel">زمن الطريق للعيادة (بالدقائق)</label>
-              <input id="pTravel" type="number" min="5" max="180" value="20" />
-            </div>
-            <button type="submit" class="btn-primary">
-              <i class="fa-solid fa-check-circle"></i> تأكيد الحجز وتحديث المؤقت
-            </button>
-          </form>
+      <!-- Booking & WhatsApp Ticket -->
+      <section class="card">
+        <div class="sec-title"><span>📝 تأكيد الحجز وتذكرة الواتساب</span></div>
+        <form id="bookingForm">
+          <div class="field">
+            <label for="pName">اسم المريض</label>
+            <input id="pName" type="text" placeholder="مثال: مريم محمود" required />
+          </div>
+          <div class="field">
+            <label for="pPhone">رقم الموبايل</label>
+            <input id="pPhone" type="tel" placeholder="010xxxxxxxx" required />
+          </div>
+          <div class="field">
+            <label for="pTravel">زمن الطريق للعيادة (بالدقائق)</label>
+            <input id="pTravel" type="number" min="5" max="180" value="20" />
+          </div>
+          <button type="submit" class="btn-green">
+            <i class="fa-solid fa-check-circle"></i> تأكيد الحجز وتحديث التذكرة
+          </button>
+        </form>
+
+        <div class="ticket">
+          <div class="t-row"><span>العيادة</span><strong id="tBranch">فرع كفر صقر • برج سند</strong></div>
+          <div class="t-row"><span>التاريخ المختار</span><strong id="tDate">--</strong></div>
+          <div class="t-row"><span>الموعد</span><strong id="tSlot">4:00 م</strong></div>
+          <div class="t-row"><span>رقم دورك / الحالي</span><strong><span id="tMine" style="color:var(--green-bright);">#16</span> / <span id="tCurr">#12</span></strong></div>
+          <div class="t-row"><span>وقت النزول التقديري</span><strong id="tLeave" style="color:#b45309;">--:--</strong></div>
+          <div class="t-row"><span>واتساب العيادة</span><strong dir="ltr">01026748871</strong></div>
         </div>
 
-        <div class="card">
-          <div class="card-title"><span>📲 تذكرة الواتساب</span></div>
-          <div class="ticket">
-            <div class="t-row"><span>العيادة</span><strong id="tBranch">كفر صقر</strong></div>
-            <div class="t-row"><span>المريض</span><strong id="tName">ضيف العيادة</strong></div>
-            <div class="t-row"><span>اليوم والتاريخ</span><strong id="tDate">--</strong></div>
-            <div class="t-row"><span>الساعة المختارة</span><strong id="tSlot">04:00 م</strong></div>
-            <div class="t-row"><span>رقم دورك / الحالي</span><strong><span id="tMine" style="color:var(--green-bright);">#16</span> / <span id="tCurr">#12</span></strong></div>
-            <div class="t-row"><span>وقت النزول التقديري</span><strong id="tLeave" style="color:#b45309;">--:--</strong></div>
-            <div class="t-row"><span>واتساب العيادة</span><strong dir="ltr">01026748871</strong></div>
-          </div>
-          <div style="display:flex; gap:8px; margin-top:12px;">
-            <a id="waBtn" class="btn-primary" style="flex:1;" target="_blank" rel="noopener">
-              <i class="fa-brands fa-whatsapp"></i> إرسال واتساب
-            </a>
-            <button type="button" id="copyBtn" class="btn-outline">
-              <i class="fa-regular fa-copy"></i> نسخ
-            </button>
-          </div>
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <a id="waLink" class="btn-green" style="flex:1;" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i> إرسال للواتساب
+          </a>
+          <button type="button" id="copyBtn" class="btn-outline">نسخ</button>
         </div>
       </section>
     </main>
 
-    <!-- SURGERY PAGE -->
+    <!-- SURGERY VIEW -->
     <section id="surgeryView" class="hidden">
       <div class="card">
-        <div class="card-title"><span>🩺 العمليات — نظام الموجات والدفعات</span></div>
-        <p style="font-size:0.88rem; font-weight:700; color:var(--text-muted); margin-bottom:10px;">
-          تُنظّم العمليات بدفعات (من 4 إلى 7 حالات) مع توزيع الوصول على موجات لتقليل الانتظار والرهبة للأطفال والأهل.
+        <div class="sec-title"><span>🩺 العمليات — موجات ودفعات (4–7 حالات)</span></div>
+        <p style="font-size:0.86rem; font-weight:700; color:var(--text-muted); margin-bottom:8px;">
+          تُنظّم العمليات على موجات لتقليل الانتظار والرهبة للأطفال والأهل.
         </p>
-
-        <div style="background:var(--bg-soft); border:1.5px solid var(--border-soft); border-radius:16px; padding:14px;">
-          <div style="display:flex; justify-content:space-between; font-weight:800;">
-            <span>📦 تجميع الدفعة الحالية</span>
-            <span id="batchText" style="color:var(--green-dark);">5 من 6 حالات</span>
-          </div>
-          <div class="progress-bg">
-            <div id="batchFill" class="progress-fill" style="width:83%;"></div>
-          </div>
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:0.88rem;">
+          <span>📦 تجميع الدفعة الحالية</span>
+          <span id="batchLbl">5 من 6 حالات</span>
         </div>
+        <div class="prog-bg"><div id="batchBar" class="prog-fill" style="width:83%;"></div></div>
 
-        <div class="waves-grid">
-          <div class="wave-box">
-            <div style="font-weight:900; color:var(--green-dark);">🌊 الموجة الأولى</div>
-            <div style="font-size:0.83rem; font-weight:700; color:var(--text-muted);">حالات 1 و 2 • وصول قبل التجهيز بوقت قصير</div>
-          </div>
-          <div class="wave-box">
-            <div style="font-weight:900; color:var(--green-dark);">🌊 الموجة الثانية</div>
-            <div style="font-size:0.83rem; font-weight:700; color:var(--text-muted);">حالات 3 و 4 • تحرك عند اقتراب الدور الفعلي</div>
-          </div>
-          <div class="wave-box">
-            <div style="font-weight:900; color:var(--green-dark);">🌊 الموجة الثالثة</div>
-            <div style="font-size:0.83rem; font-weight:700; color:var(--text-muted);">حالات 5 إلى 7 • راحة الطفل في البيت حتى إشارة النزول</div>
-          </div>
-        </div>
-
-        <div style="font-weight:900; color:var(--green-dark); margin-top:8px;">👶 حالة الطفل / المريض للأهل:</div>
-        <div id="stageButtons" class="stages-grid">
+        <div class="sec-title" style="margin-top:12px;">👶 متابعة حالة الطفل للأهل:</div>
+        <div id="stageGrid" class="stages-grid">
           <button type="button" class="stage-btn active">🏠 في البيت</button>
           <button type="button" class="stage-btn">🚗 في الطريق</button>
           <button type="button" class="stage-btn">🩺 في التجهيز</button>
@@ -857,53 +643,44 @@
       </div>
     </section>
 
-    <!-- HIDDEN ADMIN CONSOLE (5 taps on Doctor photo/name) -->
-    <section id="adminPanel" class="admin-panel hidden">
-      <div class="card-title">
-        <span>🔐 لوحة الإدارة المخفية (5 ضغطات)</span>
+    <!-- HIDDEN ADMIN (5 taps on Doctor Card) -->
+    <section id="adminCard" class="card admin-card hidden">
+      <div class="sec-title">
+        <span>🔐 لوحة الإدارة المخفية</span>
         <button type="button" id="closeAdmin" class="btn-outline">إغلاق</button>
       </div>
-
-      <div class="admin-grid">
-        <div class="mini-pill" style="text-align:right;">
-          <div class="mini-lbl">الدور الحالي</div>
-          <div style="display:flex; align-items:center; gap:8px; margin-top:6px;">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-lbl">الدور الحالي</div>
+          <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:6px;">
             <button type="button" id="admMinus" class="btn-outline">-</button>
-            <strong id="admCurrVal" style="font-size:1.2rem;">#12</strong>
-            <button type="button" id="admPlus" class="btn-primary" style="width:auto; padding:7px 12px;">+ التالي</button>
+            <strong id="admCurr" style="font-size:1.2rem;">#12</strong>
+            <button type="button" id="admPlus" class="btn-green" style="width:auto; padding:6px 12px;">+ التالي</button>
           </div>
         </div>
-
-        <div class="mini-pill" style="text-align:right;">
-          <div class="mini-lbl">حالة الدكتور</div>
-          <select id="admDocState" style="margin-top:6px;">
+        <div class="stat-box">
+          <div class="stat-lbl">حالة الدكتور</div>
+          <select id="admDoc" style="margin-top:6px;">
             <option value="present">متواجد الآن</option>
             <option value="busy">ضغط مرتفع</option>
-            <option value="pause">استراحة قصيرة / تحضير</option>
+            <option value="pause">استراحة مؤقتة</option>
           </select>
         </div>
-
-        <div class="mini-pill" style="text-align:right;">
-          <div class="mini-lbl">قفل / فتح اليوم الحالي</div>
-          <button type="button" id="admLockDay" class="btn-outline" style="width:100%; margin-top:6px;">تبديل قفل اليوم</button>
-        </div>
-
-        <div class="mini-pill" style="text-align:right;">
-          <div class="mini-lbl">متابعة عملية (م)</div>
+        <div class="stat-box">
+          <div class="stat-lbl">متابعة عملية (م)</div>
           <button type="button" id="admAddM" class="btn-outline" style="width:100%; margin-top:6px;">+ إضافة متابعة (م)</button>
         </div>
-
-        <div class="mini-pill" style="text-align:right; grid-column: 1 / -1;">
-          <div class="mini-lbl">تغيير صورة الدكتور (رابط أو رفع من الجهاز)</div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;">
-            <input id="admPhotoUrl" type="text" placeholder="ضع رابط الصورة مثل doctor.jpg" style="flex:1; min-width:180px;" />
-            <button type="button" id="admSavePhotoUrl" class="btn-outline">حفظ الرابط</button>
-            <label class="btn-outline" style="margin:0; cursor:pointer;">
-              رفع صورة
-              <input id="admPhotoFile" type="file" accept="image/*" style="display:none;" />
-            </label>
-          </div>
+        <div class="stat-box">
+          <div class="stat-lbl">قفل / فتح التاريخ المحدد</div>
+          <button type="button" id="admToggleDate" class="btn-outline" style="width:100%; margin-top:6px;">تبديل قفل اليوم</button>
         </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+        <input id="photoUrl" type="text" placeholder="رابط صورة الدكتور مثل doctor.jpg" style="flex:1; min-width:180px;" />
+        <button type="button" id="savePhotoUrl" class="btn-outline">حفظ الرابط</button>
+        <label class="btn-outline" style="cursor:pointer;">
+          رفع صورة <input id="photoFile" type="file" accept="image/*" style="display:none;" />
+        </label>
       </div>
     </section>
   </div>
@@ -913,40 +690,34 @@
   <script>
     (function () {
       const WHATSAPP = '201026748871';
-      const PHOTO_KEY = 'dr_belal_photo_src';
-      const arabicDays = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+      const PHOTO_KEY = 'dr_belal_photo_v2';
+      const arDays = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
       const branches = {
-        kafr_saqr: { name: 'كفر صقر', text: '🏥 فرع كفر صقر • برج سند', days: ['السبت', 'الاثنين', 'الخميس'] },
-        muqataa: { name: 'المقاطعة', text: '🏥 فرع المقاطعة • برج الأطباء', days: ['الأحد', 'الأربعاء'] }
+        kafr_saqr: { label: 'فرع كفر صقر • برج سند', days: [6, 1, 4] }, // Sat, Mon, Thu
+        muqataa: { label: 'فرع المقاطعة • برج الأطباء', days: [0, 3] }    // Sun, Wed
       };
 
-      const uniqueHours = [
-        '4:00 م', '5:00 م', '6:00 م', '7:00 م',
-        '8:00 م', '9:00 م', '10:00 م', '11:00 م', '12:00 ص'
+      const halfHourSlots = [
+        '4:00 م', '4:30 م', '5:00 م', '5:30 م',
+        '6:00 م', '6:30 م', '7:00 م', '7:30 م',
+        '8:00 م', '8:30 م', '9:00 م', '9:30 م',
+        '10:00 م', '10:30 م', '11:00 م', '11:30 م', '12:00 ص'
       ];
 
-      const bookedByDay = {
-        'السبت': ['5:00 م', '8:00 م'],
-        'الاثنين': ['4:00 م', '9:00 م'],
-        'الخميس': ['6:00 م', '11:00 م'],
-        'الأحد': ['5:00 م', '7:00 م'],
-        'الأربعاء': ['8:00 م', '10:00 م']
-      };
-
-      const closedDays = new Set();
+      const bookedSample = ['5:00 م', '8:00 م', '9:30 م'];
+      const lockedDates = new Set();
 
       const state = {
         page: 'kafr_saqr',
-        day: 'السبت',
+        dateISO: '',
         slot: '4:00 م',
         currentTurn: 12,
         yourTurn: 16,
         avgMins: 20,
         followups: 2,
-        doctorState: 'present',
+        docState: 'present',
         patientName: 'مريم محمود',
-        date: '',
         travelMins: 20,
         batchCount: 5,
         batchTarget: 6,
@@ -958,28 +729,23 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(window.__t);
-        window.__t = setTimeout(() => el.classList.remove('show'), 2200);
+        window.__t = setTimeout(() => el.classList.remove('show'), 2100);
       }
 
-      function applyDoctorPhoto(src) {
-        const wrap = document.getElementById('doctorAvatar');
-        if (src) {
-          wrap.innerHTML = `<img src="${src}" alt="د. بلال حسن الحسيني" />`;
-        } else {
-          wrap.textContent = '👨‍⚕️';
-        }
+      function applyPhoto(src) {
+        const box = document.getElementById('avatarBox');
+        box.innerHTML = src ? `<img src="${src}" alt="د. بلال" />` : '👨‍⚕️';
       }
 
-      function formatHoursMins(total) {
-        const m = Math.max(0, Math.round(total));
+      function formatHM(mins) {
+        const m = Math.max(0, Math.round(mins));
         if (m === 0) return 'الآن';
         if (m < 60) return `${m} دقيقة`;
         const h = Math.floor(m / 60);
         const r = m % 60;
         const hTxt = h === 1 ? 'ساعة' : h === 2 ? 'ساعتان' : `${h} ساعات`;
         if (r === 0) return hTxt;
-        const rTxt = r === 1 ? 'دقيقة' : r === 2 ? 'دقيقتان' : `${r} دقيقة`;
-        return `${hTxt} و${rTxt}`;
+        return `${hTxt} و${r} دقيقة`;
       }
 
       function clockPlus(mins) {
@@ -987,221 +753,191 @@
         return d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
       }
 
-      function setPage(target) {
+      function buildUpcomingDates(branchKey) {
+        const allowed = branches[branchKey].days;
+        const out = [];
+        const base = new Date();
+        for (let i = 0; i <= 30; i++) {
+          const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+          if (allowed.includes(dt.getDay())) {
+            const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+            out.push({ iso, dayName: arDays[dt.getDay()], shortDate: `${dt.getDate()}/${dt.getMonth() + 1}` });
+          }
+        }
+        return out;
+      }
+
+      function switchPage(target) {
         state.page = target;
-        document.getElementById('navKafr').classList.toggle('active', target === 'kafr_saqr');
-        document.getElementById('navMuqataa').classList.toggle('active', target === 'muqataa');
-        document.getElementById('navSurgery').classList.toggle('active', target === 'surgery');
+        document.getElementById('tabKafr').classList.toggle('active', target === 'kafr_saqr');
+        document.getElementById('tabMuqataa').classList.toggle('active', target === 'muqataa');
+        document.getElementById('tabSurgery').classList.toggle('active', target === 'surgery');
 
         const isSurg = target === 'surgery';
         document.getElementById('surgeryView').classList.toggle('hidden', !isSurg);
         document.getElementById('clinicView').classList.toggle('hidden', isSurg);
 
         if (!isSurg) {
-          const b = branches[target];
-          document.getElementById('activeBranchText').textContent = b.text;
-          const openDay = b.days.find(d => !closedDays.has(d)) || b.days[0];
-          state.day = openDay;
-          renderDays();
+          document.getElementById('branchLine').textContent = `🏥 ${branches[target].label}`;
+          const list = buildUpcomingDates(target);
+          const firstOpen = list.find(x => !lockedDates.has(x.iso)) || list[0];
+          state.dateISO = firstOpen ? firstOpen.iso : '';
+          renderDates();
           renderSlots();
         }
         render();
       }
 
-      function renderDays() {
-        const box = document.getElementById('daysGrid');
-        box.innerHTML = '';
+      function renderDates() {
+        const strip = document.getElementById('datesStrip');
+        strip.innerHTML = '';
         const bKey = state.page === 'muqataa' ? 'muqataa' : 'kafr_saqr';
-        branches[bKey].days.forEach(day => {
-          const isClosed = closedDays.has(day);
+        const dates = buildUpcomingDates(bKey);
+        if (!state.dateISO && dates[0]) state.dateISO = dates[0].iso;
+
+        dates.forEach(item => {
+          const closed = lockedDates.has(item.iso);
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = `day-btn ${isClosed ? 'closed' : day === state.day ? 'active' : ''}`;
-          btn.textContent = isClosed ? `${day} (مقفول)` : day;
-          btn.disabled = isClosed;
+          btn.className = `date-chip ${closed ? 'closed' : item.iso === state.dateISO ? 'active' : ''}`;
+          btn.disabled = closed;
+          btn.innerHTML = `<div>${item.dayName}</div><div>${item.shortDate}</div>`;
           btn.addEventListener('click', () => {
-            state.day = day;
-            renderDays();
+            state.dateISO = item.iso;
+            renderDates();
             renderSlots();
             render();
           });
-          box.appendChild(btn);
+          strip.appendChild(btn);
         });
       }
 
       function renderSlots() {
-        const box = document.getElementById('slotsGrid');
-        box.innerHTML = '';
-        const booked = bookedByDay[state.day] || [];
-        const dayLocked = closedDays.has(state.day);
+        const grid = document.getElementById('slotsGrid');
+        grid.innerHTML = '';
+        const dayLocked = lockedDates.has(state.dateISO);
 
-        uniqueHours.forEach(slot => {
-          const isBooked = dayLocked || booked.includes(slot);
+        halfHourSlots.forEach(slot => {
+          const booked = dayLocked || bookedSample.includes(slot);
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = `slot-btn ${isBooked ? 'booked' : slot === state.slot ? 'selected' : ''}`;
+          btn.className = `slot-btn ${booked ? 'booked' : slot === state.slot ? 'selected' : ''}`;
           btn.textContent = slot;
-          btn.disabled = isBooked;
+          btn.disabled = booked;
           btn.addEventListener('click', () => {
             state.slot = slot;
             renderSlots();
             render();
           });
-          box.appendChild(btn);
+          grid.appendChild(btn);
         });
       }
 
       function render() {
         const ahead = Math.max(0, state.yourTurn - state.currentTurn);
-        const factor = state.doctorState === 'busy' ? 1.2 : 1.0;
+        const factor = state.docState === 'busy' ? 1.2 : 1.0;
         const waitMins = Math.round(ahead * state.avgMins * factor + Math.min(state.followups, 2) * 7);
         const leaveIn = Math.max(0, waitMins - state.travelMins);
 
-        document.getElementById('statCurr').textContent = `#${state.currentTurn}`;
-        document.getElementById('statMine').textContent = `#${state.yourTurn}`;
-        document.getElementById('admCurrVal').textContent = `#${state.currentTurn}`;
-        document.getElementById('signalReadable').textContent = formatHoursMins(waitMins);
+        document.getElementById('currTurnVal').textContent = `#${state.currentTurn}`;
+        document.getElementById('mineTurnVal').textContent = `#${state.yourTurn}`;
+        document.getElementById('admCurr').textContent = `#${state.currentTurn}`;
+        document.getElementById('signalDuration').textContent = formatHM(waitMins);
         document.getElementById('etaClock').textContent = clockPlus(waitMins);
 
-        const fList = Array.from({ length: state.followups }, (_, i) => `م-${i + 1}`);
-        document.getElementById('statFollowups').textContent = fList.join('، ');
+        const mArr = Array.from({ length: state.followups }, (_, i) => `م-${i + 1}`);
+        document.getElementById('followupsVal').textContent = mArr.join('، ');
 
-        const card = document.getElementById('timerCard');
-        const icon = document.getElementById('timerIcon');
-        const head = document.getElementById('signalHeadline');
-        const sub = document.getElementById('signalSub');
-        card.classList.remove('state-home', 'state-prep');
+        const card = document.getElementById('signalCard');
+        const title = document.getElementById('signalTitle');
+        const note = document.getElementById('signalNote');
+        const clk = document.getElementById('signalClock');
+        card.classList.remove('soon', 'now');
 
         if (leaveIn <= 10) {
-          icon.textContent = '🚶‍♂️';
-          head.textContent = 'انزل واتحرك للعيادة دلوقتي';
-          sub.textContent = `دورك قرب • طريقك حوالي ${formatHoursMins(state.travelMins)}`;
+          card.classList.add('now');
+          title.textContent = 'انزل واتحرك للعيادة دلوقتي';
+          note.textContent = `دورك قرب • طريقك حوالي ${formatHM(state.travelMins)}`;
+          clk.textContent = '🚶‍♂️';
         } else if (leaveIn <= 30) {
-          card.classList.add('state-prep');
-          icon.textContent = '🎒';
-          head.textContent = `استعد للنزول بعد ${formatHoursMins(leaveIn)}`;
-          sub.textContent = 'جهّز نفسك عشان توصل على ميعادك بدون زحمة';
+          card.classList.add('soon');
+          title.textContent = `استعد للنزول بعد ${formatHM(leaveIn)}`;
+          note.textContent = 'جهّز نفسك عشان توصل على ميعادك بدون زحمة';
+          clk.textContent = '🎒';
         } else {
-          card.classList.add('state-home');
-          icon.textContent = '🏠';
-          head.textContent = 'خليك في البيت لسه بدري على النزول';
-          sub.textContent = 'هنبلّغك بإشارة خضراء واضحة لما يقرب دورك';
+          title.textContent = 'خليك في البيت لسه بدري على النزول';
+          note.textContent = 'هنبلّغك بإشارة خضراء واضحة لما يقرب دورك';
+          clk.textContent = '🕒';
         }
 
-        const dot = document.getElementById('doctorDot');
-        const badge = document.getElementById('docStatusBadge');
+        const dot = document.getElementById('docDot');
+        const badge = document.getElementById('docBadge');
         dot.classList.remove('busy', 'pause');
         badge.classList.remove('busy', 'pause');
-
-        if (state.doctorState === 'busy') {
-          dot.classList.add('busy');
-          badge.classList.add('busy');
-          badge.textContent = '🟡 ضغط مرتفع';
-        } else if (state.doctorState === 'pause') {
-          dot.classList.add('pause');
-          badge.classList.add('pause');
-          badge.textContent = '🔴 استراحة مؤقتة';
+        if (state.docState === 'busy') {
+          dot.classList.add('busy'); badge.classList.add('busy'); badge.textContent = '🟡 ضغط مرتفع';
+        } else if (state.docState === 'pause') {
+          dot.classList.add('pause'); badge.classList.add('pause'); badge.textContent = '🔴 استراحة مؤقتة';
         } else {
           badge.textContent = '🟢 متواجد الآن';
         }
 
-        const track = document.getElementById('queueTrack');
-        track.innerHTML = '';
-        const endNum = Math.max(state.yourTurn + 1, state.currentTurn + 4);
-        for (let n = state.currentTurn; n <= endNum; n++) {
+        const strip = document.getElementById('queueStrip');
+        strip.innerHTML = '';
+        const end = Math.max(state.yourTurn + 1, state.currentTurn + 4);
+        for (let n = state.currentTurn; n <= end; n++) {
           const isNow = n === state.currentTurn;
           const isMine = n === state.yourTurn;
-          const w = document.createElement('div');
-          w.className = 'q-circle-wrap';
-          w.innerHTML = `
-            <div class="q-circle ${isNow ? 'now' : ''} ${isMine ? 'mine' : ''}">#${n}</div>
-            <div class="q-cap">${isNow ? 'الآن' : isMine ? 'دورك' : 'منتظر'}</div>
-          `;
-          track.appendChild(w);
+          const item = document.createElement('div');
+          item.className = 'c-item';
+          item.innerHTML = `<div class="c-ball ${isNow ? 'now' : ''} ${isMine ? 'mine' : ''}">#${n}</div><div class="c-txt">${isNow ? 'الآن' : isMine ? 'دورك' : 'منتظر'}</div>`;
+          strip.appendChild(item);
 
-          if ((n - state.currentTurn) === 1 && state.followups > 0) {
-            const c1 = document.createElement('span');
-            c1.className = 'q-connector';
-            c1.textContent = '◀';
-            track.appendChild(c1);
-
-            const m = document.createElement('div');
-            m.className = 'q-circle-wrap';
-            m.innerHTML = `<div class="q-circle m-track">م-1</div><div class="q-cap">متابعة</div>`;
-            track.appendChild(m);
+          if (n - state.currentTurn === 1 && state.followups > 0) {
+            const a1 = document.createElement('span'); a1.className = 'c-arr'; a1.textContent = '◀'; strip.appendChild(a1);
+            const m = document.createElement('div'); m.className = 'c-item';
+            m.innerHTML = `<div class="c-ball m">م-1</div><div class="c-txt">متابعة</div>`;
+            strip.appendChild(m);
           }
-
-          if (n < endNum) {
-            const c2 = document.createElement('span');
-            c2.className = 'q-connector';
-            c2.textContent = '◀';
-            track.appendChild(c2);
+          if (n < end) {
+            const a2 = document.createElement('span'); a2.className = 'c-arr'; a2.textContent = '◀'; strip.appendChild(a2);
           }
         }
 
         const bKey = state.page === 'muqataa' ? 'muqataa' : 'kafr_saqr';
-        const dText = state.date ? `${state.day} (${state.date})` : state.day;
         const leaveText = leaveIn === 0 ? 'الآن مناسب للنزول' : `حوالي ${clockPlus(leaveIn)}`;
-
-        document.getElementById('tBranch').textContent = branches[bKey].name;
-        document.getElementById('tName').textContent = state.patientName;
-        document.getElementById('tDate').textContent = dText;
+        document.getElementById('tBranch').textContent = branches[bKey].label;
+        document.getElementById('tDate').textContent = state.dateISO || '--';
         document.getElementById('tSlot').textContent = state.slot;
         document.getElementById('tMine').textContent = `#${state.yourTurn}`;
         document.getElementById('tCurr').textContent = `#${state.currentTurn}`;
         document.getElementById('tLeave').textContent = leaveText;
 
         const msg = [
-          `تذكرة حجز — عيادة د. بلال حسن الحسيني`,
-          `العيادة: ${branches[bKey].name}`,
+          'تذكرة حجز — عيادة د. بلال حسن الحسيني',
+          `العيادة: ${branches[bKey].label}`,
           `المريض: ${state.patientName}`,
-          `اليوم والتاريخ: ${dText}`,
-          `الساعة: ${state.slot}`,
-          `رقم الدور: #${state.yourTurn} (الحالي: #${state.currentTurn})`,
-          `وقت النزول التقديري: ${leaveText}`
+          `التاريخ: ${state.dateISO}`,
+          `الموعد: ${state.slot}`,
+          `الدور: #${state.yourTurn} (الحالي: #${state.currentTurn})`,
+          `النزول التقديري: ${leaveText}`
         ].join('\n');
 
-        document.getElementById('waBtn').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
-        window.__ticket = msg;
+        document.getElementById('waLink').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+        window.__msg = msg;
 
         const pct = Math.min(100, Math.round((state.batchCount / state.batchTarget) * 100));
-        document.getElementById('batchText').textContent = `${state.batchCount} من ${state.batchTarget} حالات`;
-        document.getElementById('batchFill').style.width = `${pct}%`;
+        document.getElementById('batchLbl').textContent = `${state.batchCount} من ${state.batchTarget} حالات`;
+        document.getElementById('batchBar').style.width = `${pct}%`;
       }
 
       function init() {
-        const savedPhoto = localStorage.getItem(PHOTO_KEY);
-        if (savedPhoto) applyDoctorPhoto(savedPhoto);
+        const saved = localStorage.getItem(PHOTO_KEY);
+        if (saved) applyPhoto(saved);
 
-        const now = new Date();
-        const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-        document.getElementById('pDate').value = iso;
-        state.date = iso;
-
-        document.getElementById('navKafr').addEventListener('click', () => setPage('kafr_saqr'));
-        document.getElementById('navMuqataa').addEventListener('click', () => setPage('muqataa'));
-        document.getElementById('navSurgery').addEventListener('click', () => setPage('surgery'));
-
-        document.getElementById('pDate').addEventListener('change', e => {
-          state.date = e.target.value;
-          const parts = e.target.value.split('-');
-          if (parts.length === 3) {
-            const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-            const dName = arabicDays[dt.getDay()];
-            const bKey = state.page === 'muqataa' ? 'muqataa' : 'kafr_saqr';
-            if (branches[bKey].days.includes(dName) && !closedDays.has(dName)) {
-              state.day = dName;
-              renderDays();
-              renderSlots();
-            }
-          }
-          render();
-        });
-
-        document.getElementById('pTravel').addEventListener('change', e => {
-          state.travelMins = Math.max(5, parseInt(e.target.value, 10) || 20);
-          render();
-        });
+        document.getElementById('tabKafr').addEventListener('click', () => switchPage('kafr_saqr'));
+        document.getElementById('tabMuqataa').addEventListener('click', () => switchPage('muqataa'));
+        document.getElementById('tabSurgery').addEventListener('click', () => switchPage('surgery'));
 
         document.getElementById('bookingForm').addEventListener('submit', e => {
           e.preventDefault();
@@ -1209,12 +945,12 @@
           state.travelMins = Math.max(5, parseInt(document.getElementById('pTravel').value, 10) || 20);
           state.yourTurn = state.currentTurn + 4;
           render();
-          toast('تم تحديث الحجز والمؤقت');
+          toast('تم تحديث الحجز والتذكرة');
         });
 
         document.getElementById('copyBtn').addEventListener('click', () => {
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(window.__ticket || '').then(() => toast('تم نسخ التذكرة'));
+            navigator.clipboard.writeText(window.__msg || '').then(() => toast('تم نسخ التذكرة'));
           }
         });
 
@@ -1222,85 +958,54 @@
           btn.addEventListener('click', () => {
             document.querySelectorAll('.stage-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            toast(`الحالة الحالية: ${btn.textContent}`);
+            toast(`الحالة: ${btn.textContent}`);
           });
         });
 
-        document.getElementById('brandTap').addEventListener('click', () => {
+        document.getElementById('docCard').addEventListener('click', () => {
           state.taps += 1;
           if (state.taps >= 5) {
             state.taps = 0;
-            const panel = document.getElementById('adminPanel');
-            panel.classList.remove('hidden');
-            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const adm = document.getElementById('adminCard');
+            adm.classList.remove('hidden');
+            adm.scrollIntoView({ behavior: 'smooth' });
             toast('تم فتح لوحة الإدارة');
           }
         });
 
-        document.getElementById('closeAdmin').addEventListener('click', () => {
-          document.getElementById('adminPanel').classList.add('hidden');
-        });
-
+        document.getElementById('closeAdmin').addEventListener('click', () => document.getElementById('adminCard').classList.add('hidden'));
         document.getElementById('admPlus').addEventListener('click', () => {
           state.currentTurn += 1;
           if (state.yourTurn <= state.currentTurn) state.yourTurn = state.currentTurn + 3;
           render();
         });
-
-        document.getElementById('admMinus').addEventListener('click', () => {
-          state.currentTurn = Math.max(1, state.currentTurn - 1);
-          render();
+        document.getElementById('admMinus').addEventListener('click', () => { state.currentTurn = Math.max(1, state.currentTurn - 1); render(); });
+        document.getElementById('admDoc').addEventListener('change', e => { state.docState = e.target.value; render(); });
+        document.getElementById('admAddM').addEventListener('click', () => { state.followups += 1; render(); toast(`تمت إضافة متابعة (م-${state.followups})`); });
+        document.getElementById('admToggleDate').addEventListener('click', () => {
+          if (!state.dateISO) return;
+          if (lockedDates.has(state.dateISO)) { lockedDates.delete(state.dateISO); toast('تم فتح اليوم'); }
+          else { lockedDates.add(state.dateISO); toast('تم قفل اليوم بالأحمر'); }
+          renderDates(); renderSlots(); render();
         });
 
-        document.getElementById('admDocState').addEventListener('change', e => {
-          state.doctorState = e.target.value;
-          render();
+        document.getElementById('savePhotoUrl').addEventListener('click', () => {
+          const u = document.getElementById('photoUrl').value.trim();
+          if (!u) return;
+          localStorage.setItem(PHOTO_KEY, u);
+          applyPhoto(u);
+          toast('تم حفظ صورة الدكتور');
         });
 
-        document.getElementById('admAddM').addEventListener('click', () => {
-          state.followups += 1;
-          render();
-          toast(`تمت إضافة متابعة (م-${state.followups})`);
+        document.getElementById('photoFile').addEventListener('change', e => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = ev => { localStorage.setItem(PHOTO_KEY, ev.target.result); applyPhoto(ev.target.result); toast('تم رفع الصورة'); };
+          r.readAsDataURL(f);
         });
 
-        document.getElementById('admLockDay').addEventListener('click', () => {
-          if (closedDays.has(state.day)) {
-            closedDays.delete(state.day);
-            toast(`تم فتح يوم ${state.day}`);
-          } else {
-            closedDays.add(state.day);
-            toast(`تم قفل يوم ${state.day} بالأحمر`);
-            const bKey = state.page === 'muqataa' ? 'muqataa' : 'kafr_saqr';
-            const next = branches[bKey].days.find(d => !closedDays.has(d));
-            if (next) state.day = next;
-          }
-          renderDays();
-          renderSlots();
-          render();
-        });
-
-        document.getElementById('admSavePhotoUrl').addEventListener('click', () => {
-          const url = document.getElementById('admPhotoUrl').value.trim();
-          if (!url) return;
-          localStorage.setItem(PHOTO_KEY, url);
-          applyDoctorPhoto(url);
-          toast('تم تحديث صورة الدكتور');
-        });
-
-        document.getElementById('admPhotoFile').addEventListener('change', e => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = ev => {
-            const dataUrl = ev.target.result;
-            localStorage.setItem(PHOTO_KEY, dataUrl);
-            applyDoctorPhoto(dataUrl);
-            toast('تم رفع وحفظ صورة الدكتور');
-          };
-          reader.readAsDataURL(file);
-        });
-
-        renderDays();
+        renderDates();
         renderSlots();
         render();
       }
@@ -1309,4 +1014,4 @@
     })();
   </script>
 </body>
-                </html>
+  </html>
