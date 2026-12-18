@@ -61,6 +61,8 @@
       border: 1px solid var(--border-glass);
       backdrop-filter: blur(16px);
       margin-bottom: 20px;
+      position: relative;
+      z-index: 20;
     }
 
     .brand-info {
@@ -98,26 +100,30 @@
 
     .view-switch {
       display: inline-flex;
-      background: rgba(2, 6, 23, 0.75);
+      background: rgba(2, 6, 23, 0.85);
       padding: 5px;
       border-radius: 14px;
-      border: 1px solid var(--border-glass);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      position: relative;
+      z-index: 30;
     }
 
     .view-btn {
       border: none;
       background: transparent;
-      color: var(--text-muted);
+      color: #cbd5e1;
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
       font-size: 0.88rem;
-      padding: 8px 16px;
+      padding: 9px 16px;
       border-radius: 10px;
       cursor: pointer;
       transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .view-btn.active {
@@ -145,6 +151,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      touch-action: manipulation;
     }
 
     .branch-card:hover {
@@ -442,6 +449,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      touch-action: manipulation;
     }
 
     .btn-primary:hover {
@@ -451,7 +459,7 @@
 
     .btn-ghost {
       border: 1px solid var(--border-glass);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       color: #e2e8f0;
       border-radius: 12px;
       padding: 9px 14px;
@@ -463,10 +471,11 @@
       align-items: center;
       gap: 7px;
       transition: background 0.2s;
+      touch-action: manipulation;
     }
 
     .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
     }
 
     .btn-amber {
@@ -482,6 +491,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      touch-action: manipulation;
     }
 
     .btn-amber:hover {
@@ -503,6 +513,7 @@
       padding: 8px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       font-size: 0.88rem;
+      gap: 10px;
     }
 
     .ticket-row:last-child {
@@ -572,6 +583,8 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
     }
 
     .toast.show {
@@ -581,6 +594,8 @@
     @media (max-width: 600px) {
       .brand-title { font-size: 1.05rem; }
       .metric-val { font-size: 1.45rem; }
+      .view-switch { width: 100%; justify-content: space-between; }
+      .view-btn { flex: 1; justify-content: center; font-size: 0.82rem; padding: 9px 10px; }
     }
   </style>
 </head>
@@ -599,10 +614,10 @@
       </div>
 
       <div class="view-switch" role="tablist" aria-label="تبديل وضع العرض">
-        <button id="btnPatientView" class="view-btn active" onclick="switchView('patient')">
+        <button type="button" id="btnPatientView" class="view-btn active" data-view="patient">
           <i class="fa-solid fa-user-check"></i> واجهة المريض
         </button>
-        <button id="btnReceptionView" class="view-btn" onclick="switchView('reception')">
+        <button type="button" id="btnReceptionView" class="view-btn" data-view="reception">
           <i class="fa-solid fa-sliders"></i> تحكم الاستقبال والعيادة
         </button>
       </div>
@@ -610,7 +625,7 @@
 
     <!-- Branch Selector -->
     <section class="branch-strip" aria-label="اختيار الفرع">
-      <div id="branchKafrSaqr" class="branch-card active" onclick="selectBranch('kafr_saqr')">
+      <div id="branchKafrSaqr" class="branch-card active" data-branch="kafr_saqr">
         <div>
           <div class="branch-name"><i class="fa-solid fa-location-dot" style="color:#22d3ee;"></i> فرع كفر صقر</div>
           <div class="branch-loc">برج سند • كشوفات واستشارات ومناظير</div>
@@ -618,7 +633,7 @@
         <span class="pill pill-cyan">كشوفات ومتابعة</span>
       </div>
 
-      <div id="branchMuqataa" class="branch-card" onclick="selectBranch('muqataa')">
+      <div id="branchMuqataa" class="branch-card" data-branch="muqataa">
         <div>
           <div class="branch-name"><i class="fa-solid fa-hospital" style="color:#c4b5fd;"></i> فرع المقاطعة</div>
           <div class="branch-loc">برج الأطباء • كشوفات + يوم الاثنين مخصص للعمليات</div>
@@ -707,7 +722,7 @@
             </div>
           </div>
 
-          <form id="bookingForm" onsubmit="handleBookingSubmit(event)">
+          <form id="bookingForm">
             <div class="form-group">
               <label for="patientName">اسم المريض</label>
               <input id="patientName" type="text" placeholder="مثال: آدم أحمد / مريم محمود" required />
@@ -719,8 +734,13 @@
             </div>
 
             <div class="form-group">
-              <label for="visitDay">يوم الكشف</label>
-              <select id="visitDay" onchange="onDayOrBranchChange()">
+              <label for="visitDate">تاريخ الحجز (يمكن اختيار يوم قادم أو قبلها بأسبوع)</label>
+              <input id="visitDate" type="date" />
+            </div>
+
+            <div class="form-group">
+              <label for="visitDay">يوم الحجز</label>
+              <select id="visitDay">
                 <option value="السبت">السبت</option>
                 <option value="الأحد">الأحد</option>
                 <option value="الاثنين">الاثنين (مخصص للعمليات في المقاطعة)</option>
@@ -732,7 +752,7 @@
 
             <div class="form-group">
               <label for="visitType">نوع الزيارة</label>
-              <select id="visitType" onchange="recalculateAll()">
+              <select id="visitType">
                 <option value="exam">كشف أنف وأذن وحنجرة (متوسط 20 دقيقة)</option>
                 <option value="consult">استشارة / مراجعة (متوسط 15 دقيقة)</option>
                 <option value="endoscopy">فحص منظار أنف أو حنجرة (متوسط 25 دقيقة)</option>
@@ -742,15 +762,15 @@
 
             <div class="form-group">
               <label for="travelMinutes">زمن الوصول من بيتك للعيادة (بالدقائق)</label>
-              <input id="travelMinutes" type="number" min="5" max="180" value="25" onchange="recalculateAll()" />
+              <input id="travelMinutes" type="number" min="5" max="180" value="25" />
             </div>
 
             <div class="form-group">
               <label>تفضيل راحة الأسرة والطفل (اختياري)</label>
               <div class="chips-row">
-                <label class="chip-check"><input id="flagChild" type="checkbox" onchange="recalculateAll()" /> طفل صغير</label>
-                <label class="chip-check"><input id="flagFar" type="checkbox" onchange="recalculateAll()" /> قادم من مسافة بعيدة</label>
-                <label class="chip-check"><input id="flagAllergy" type="checkbox" onchange="recalculateAll()" /> حساسية / تاريخ جراحي</label>
+                <label class="chip-check"><input id="flagChild" type="checkbox" /> طفل صغير</label>
+                <label class="chip-check"><input id="flagFar" type="checkbox" /> قادم من مسافة بعيدة</label>
+                <label class="chip-check"><input id="flagAllergy" type="checkbox" /> حساسية / تاريخ جراحي</label>
               </div>
             </div>
 
@@ -789,8 +809,12 @@
               <strong id="ticketName">ضيف العيادة</strong>
             </div>
             <div class="ticket-row">
-              <span style="color:#94a3b8;">اليوم ونوع الزيارة</span>
-              <strong id="ticketVisit">السبت • كشف أنف وأذن وحنجرة</strong>
+              <span style="color:#94a3b8;">التاريخ واليوم</span>
+              <strong id="ticketDateDay">السبت</strong>
+            </div>
+            <div class="ticket-row">
+              <span style="color:#94a3b8;">نوع الزيارة</span>
+              <strong id="ticketVisit">كشف أنف وأذن وحنجرة</strong>
             </div>
             <div class="ticket-row">
               <span style="color:#94a3b8;">رقم دورك / الدور الحالي</span>
@@ -811,7 +835,7 @@
           </div>
 
           <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
-            <button class="btn-ghost" style="flex:1;" onclick="copyTicketSummary()">
+            <button type="button" id="btnCopyTicket" class="btn-ghost" style="flex:1;">
               <i class="fa-regular fa-copy"></i> نسخ ملخص التذكرة
             </button>
             <a class="btn-ghost" style="flex:1; justify-content:center; text-decoration:none;" href="tel:+201026748871">
@@ -821,7 +845,7 @@
 
           <div class="notice-box">
             <i class="fa-solid fa-clock-rotate-left"></i>
-            الأوقات المعروضة تقديرية مبنية على متوسط <strong>20 دقيقة</strong> للكشف الواحد وتُحدَّث تلقائياً عند دخول متابعات العمليات أو تغيّر ضغط العيادة.
+            يدعم الحجز المسبق قبل الميعاد بأيام أو أسبوع مع إظهار التاريخ واليوم في التذكرة، وتُحسب الأوقات التقديرية بمتوسط <strong>20 دقيقة</strong> للكشف الواحد وتُحدَّث تلقائياً عند دخول متابعات العمليات أو تغيّر ضغط العيادة.
           </div>
         </div>
       </section>
@@ -840,9 +864,9 @@
         <div class="metric-box">
           <div class="metric-label">تحديث رقم الدور الحالي</div>
           <div style="display:flex; align-items:center; gap:10px; margin-top:8px;">
-            <button class="btn-ghost" onclick="stepCurrentTurn(-1)"><i class="fa-solid fa-minus"></i></button>
+            <button type="button" id="btnPrevTurn" class="btn-ghost"><i class="fa-solid fa-minus"></i></button>
             <span id="adminCurrTurn" style="font-size:1.5rem; font-weight:900; min-width:46px; text-align:center;">#12</span>
-            <button class="btn-primary" style="width:auto; padding:9px 14px;" onclick="stepCurrentTurn(1)">
+            <button type="button" id="btnNextTurn" class="btn-primary" style="width:auto; padding:9px 14px;">
               <i class="fa-solid fa-plus"></i> الدور التالي
             </button>
           </div>
@@ -851,7 +875,7 @@
         <div class="metric-box">
           <div class="metric-label">إدخال متابعة عملية بين الكشوفات</div>
           <div style="margin-top:8px;">
-            <button class="btn-amber" style="width:100%; justify-content:center;" onclick="addFollowupSlot()">
+            <button type="button" id="btnAddFollowup" class="btn-amber" style="width:100%; justify-content:center;">
               <i class="fa-solid fa-stethoscope"></i> إضافة متابعة عملية (م)
             </button>
           </div>
@@ -863,14 +887,14 @@
         <div class="metric-box">
           <div class="metric-label">متوسط زمن الكشف (بالدقائق)</div>
           <div style="display:flex; align-items:center; gap:8px; margin-top:8px;">
-            <input id="adminAvgMinutes" type="number" min="5" max="60" value="20" onchange="updateAdminSettings()" />
+            <input id="adminAvgMinutes" type="number" min="5" max="90" value="20" />
           </div>
           <div style="font-size:0.76rem; color:#94a3b8; margin-top:6px;">الافتراضي للعيادة: 20 دقيقة</div>
         </div>
 
         <div class="metric-box">
           <div class="metric-label">نبض حالة العيادة للمرضى</div>
-          <select id="adminPulseStatus" style="margin-top:8px;" onchange="updateAdminSettings()">
+          <select id="adminPulseStatus" style="margin-top:8px;">
             <option value="normal">الدكتور متواجد والكشف مستمر بانتظام</option>
             <option value="busy">ضغط مرتفع بالعيادة — تأخير تقديري بسيط</option>
             <option value="break">استراحة قصيرة / تحضير حالة</option>
@@ -887,272 +911,358 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const state = {
-      view: 'patient',
-      branch: 'kafr_saqr', // 'kafr_saqr' | 'muqataa'
-      currentTurn: 12,
-      yourTurn: 16,
-      avgMinutes: 20,
-      pulseStatus: 'normal',
-      followupsCount: 2,
-      patientName: 'آدم أحمد',
-      visitDay: 'السبت',
-      visitType: 'exam',
-      travelMinutes: 25,
-      childFlag: false,
-      farFlag: false,
-      allergyFlag: false
-    };
+    (function () {
+      const arabicDays = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
-    const branchesInfo = {
-      kafr_saqr: {
-        label: 'كفر صقر — برج سند',
-        short: 'كفر صقر (برج سند)'
-      },
-      muqataa: {
-        label: 'المقاطعة — برج الأطباء',
-        short: 'المقاطعة (برج الأطباء)'
-      }
-    };
+      const state = {
+        view: 'patient',
+        branch: 'kafr_saqr',
+        currentTurn: 12,
+        yourTurn: 16,
+        avgMinutes: 20,
+        pulseStatus: 'normal',
+        followupsCount: 2,
+        patientName: 'آدم أحمد',
+        visitDate: '',
+        visitDay: 'السبت',
+        visitType: 'exam',
+        travelMinutes: 25,
+        childFlag: false,
+        farFlag: false,
+        allergyFlag: false
+      };
 
-    const visitTypeLabels = {
-      exam: 'كشف أنف وأذن وحنجرة',
-      consult: 'استشارة / مراجعة',
-      endoscopy: 'فحص منظار أنف أو حنجرة',
-      surgery_day: 'تنسيق عملية يوم الاثنين (المقاطعة)'
-    };
+      const branchesInfo = {
+        kafr_saqr: {
+          label: 'كفر صقر — برج سند',
+          short: 'كفر صقر (برج سند)'
+        },
+        muqataa: {
+          label: 'المقاطعة — برج الأطباء',
+          short: 'المقاطعة (برج الأطباء)'
+        }
+      };
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
-    }
+      const visitTypeLabels = {
+        exam: 'كشف أنف وأذن وحنجرة',
+        consult: 'استشارة / مراجعة',
+        endoscopy: 'فحص منظار أنف أو حنجرة',
+        surgery_day: 'تنسيق عملية يوم الاثنين (المقاطعة)'
+      };
 
-    function switchView(mode) {
-      state.view = mode;
-      document.getElementById('btnPatientView').classList.toggle('active', mode === 'patient');
-      document.getElementById('btnReceptionView').classList.toggle('active', mode === 'reception');
-      document.getElementById('patientView').classList.toggle('hidden', mode !== 'patient');
-      document.getElementById('receptionView').classList.toggle('hidden', mode !== 'reception');
-    }
-
-    function selectBranch(branchKey) {
-      state.branch = branchKey;
-      document.getElementById('branchKafrSaqr').classList.toggle('active', branchKey === 'kafr_saqr');
-      document.getElementById('branchMuqataa').classList.toggle('active', branchKey === 'muqataa');
-      onDayOrBranchChange();
-    }
-
-    function onDayOrBranchChange() {
-      const dayEl = document.getElementById('visitDay');
-      state.visitDay = dayEl.value;
-      const isMonday = state.visitDay === 'الاثنين';
-      const notice = document.getElementById('mondayRuleNotice');
-      notice.classList.toggle('hidden', !isMonday);
-
-      if (isMonday && state.branch !== 'muqataa') {
-        state.branch = 'muqataa';
-        document.getElementById('branchKafrSaqr').classList.remove('active');
-        document.getElementById('branchMuqataa').classList.add('active');
-        showToast('تم التحويل تلقائياً لفرع المقاطعة لأن يوم الاثنين مخصص للعمليات');
+      function initDefaultDate() {
+        const dateInput = document.getElementById('visitDate');
+        if (!dateInput) return;
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const iso = `${yyyy}-${mm}-${dd}`;
+        dateInput.value = iso;
+        state.visitDate = iso;
+        syncDayFromDate(iso);
       }
 
-      const badge = document.getElementById('selectedDayBadge');
-      if (isMonday) {
-        badge.textContent = 'الاثنين: يوم عمليات (المقاطعة)';
-        badge.className = 'pill pill-violet';
-      } else {
-        badge.textContent = `اليوم: ${state.visitDay} • ${branchesInfo[state.branch].short}`;
-        badge.className = 'pill pill-cyan';
-      }
-
-      recalculateAll();
-    }
-
-    function stepCurrentTurn(delta) {
-      state.currentTurn = Math.max(1, state.currentTurn + delta);
-      if (state.yourTurn <= state.currentTurn) {
-        state.yourTurn = state.currentTurn + 3;
-      }
-      recalculateAll();
-    }
-
-    function addFollowupSlot() {
-      state.followupsCount += 1;
-      showToast(`تمت إضافة متابعة عملية (م-${state.followupsCount}) بمسار مستقل`);
-      recalculateAll();
-    }
-
-    function updateAdminSettings() {
-      const mins = parseInt(document.getElementById('adminAvgMinutes').value, 10);
-      if (!isNaN(mins) && mins >= 5 && mins <= 90) {
-        state.avgMinutes = mins;
-      }
-      state.pulseStatus = document.getElementById('adminPulseStatus').value;
-      recalculateAll();
-    }
-
-    function handleBookingSubmit(e) {
-      e.preventDefault();
-      const nameInput = document.getElementById('patientName').value.trim();
-      state.patientName = nameInput || 'ضيف العيادة';
-      state.visitDay = document.getElementById('visitDay').value;
-      state.visitType = document.getElementById('visitType').value;
-      state.travelMinutes = Math.max(5, parseInt(document.getElementById('travelMinutes').value, 10) || 20);
-      state.childFlag = document.getElementById('flagChild').checked;
-      state.farFlag = document.getElementById('flagFar').checked;
-      state.allergyFlag = document.getElementById('flagAllergy').checked;
-
-      // Assign an upcoming queue number ahead of current turn
-      state.yourTurn = state.currentTurn + 4;
-      recalculateAll();
-      showToast('تم تحديث تذكرة الدور ووقت النزول التقديري');
-    }
-
-    function formatClockFromNow(minutesFromNow) {
-      const now = new Date();
-      const target = new Date(now.getTime() + Math.max(0, minutesFromNow) * 60000);
-      return target.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-    }
-
-    function recalculateAll() {
-      state.visitType = document.getElementById('visitType').value;
-      state.travelMinutes = Math.max(5, parseInt(document.getElementById('travelMinutes').value, 10) || 20);
-
-      const casesAhead = Math.max(0, state.yourTurn - state.currentTurn);
-      const pulseMultiplier = state.pulseStatus === 'busy' ? 1.2 : 1.0;
-      const followupBufferMinutes = Math.min(state.followupsCount, 2) * 8;
-      const estimatedWaitMinutes = Math.round(casesAhead * state.avgMinutes * pulseMultiplier + followupBufferMinutes);
-      const leaveInMinutes = Math.max(0, estimatedWaitMinutes - state.travelMinutes);
-
-      // Update Pulse Banner
-      const banner = document.getElementById('pulseBanner');
-      const pulseTitle = document.getElementById('pulseTitle');
-      const pulseSub = document.getElementById('pulseSub');
-      banner.classList.remove('warn', 'alert');
-
-      if (state.pulseStatus === 'busy') {
-        banner.classList.add('warn');
-        pulseTitle.textContent = 'ضغط مرتفع بالعيادة حالياً — يتم تحديث التقدير الزمني تلقائياً';
-        pulseSub.textContent = `متوسط الكشف ${state.avgMinutes} دقيقة • ننصح بمتابعة الإشارة قبل النزول`;
-      } else if (state.pulseStatus === 'break') {
-        banner.classList.add('alert');
-        pulseTitle.textContent = 'استراحة قصيرة أو تحضير حالة داخل العيادة';
-        pulseSub.textContent = 'سيستأنف الدور فوراً — يمكنك متابعة رقمك من مكانك دون تزاحم';
-      } else {
-        pulseTitle.textContent = 'الدكتور متواجد والكشف مستمر بانتظام';
-        pulseSub.textContent = `متوسط زمن الكشف ${state.avgMinutes} دقيقة • متابعات العمليات تُرتّب بمسار مستقل (م)`;
-      }
-
-      // Update Metrics
-      document.getElementById('currentTurnDisplay').textContent = `#${state.currentTurn}`;
-      document.getElementById('yourTurnDisplay').textContent = `#${state.yourTurn}`;
-      document.getElementById('yourTurnSub').textContent =
-        casesAhead === 0 ? 'دورك الآن — توجه للعيادة' : `متبقي أمامك: ${casesAhead} حالات`;
-      document.getElementById('avgSlotDisplay').innerHTML =
-        `${state.avgMinutes} <span style="font-size:0.95rem; font-weight:700;">دقيقة</span>`;
-
-      const fList = Array.from({ length: state.followupsCount }, (_, i) => `م-${i + 1}`);
-      document.getElementById('followupsCountDisplay').textContent = fList.join('، ');
-      document.getElementById('followupListText').textContent = `المسجلة اليوم: ${fList.join('، ')}`;
-      document.getElementById('adminCurrTurn').textContent = `#${state.currentTurn}`;
-
-      // Smart Departure Signal
-      const signalCard = document.getElementById('signalCard');
-      const signalBadge = document.getElementById('signalBadge');
-      const signalTitle = document.getElementById('signalTitle');
-      const signalDesc = document.getElementById('signalDesc');
-      signalCard.classList.remove('amber', 'home');
-
-      const comfortNote = state.childFlag
-        ? ' (مراعاة راحة الطفل وتجنب الانتظار الطويل)'
-        : state.farFlag
-        ? ' (مع مراعاة مسافة الطريق)'
-        : '';
-
-      if (leaveInMinutes <= 10) {
-        signalTitle.textContent = `إشارة النزول: استعد للتحرك الآن${comfortNote}`;
-        signalBadge.style.color = '#34d399';
-        signalDesc.textContent = `متبقي حوالي ${estimatedWaitMinutes} دقيقة تقديرية على دخولك وزمن طريقك ${state.travelMinutes} دقيقة — تحرك الآن لتصل في وقت مناسب.`;
-      } else if (leaveInMinutes <= 35) {
-        signalCard.classList.add('amber');
-        signalTitle.textContent = `إشارة النزول: جهّز نفسك وتحرك خلال ${leaveInMinutes} دقيقة${comfortNote}`;
-        signalBadge.style.color = '#fbbf24';
-        signalDesc.textContent = `الحركة تسير تدريجياً؛ تجهّز للنزول بحيث يكون وصولك قريباً من موعد دخولك التقديري.`;
-      } else {
-        signalCard.classList.add('home');
-        signalTitle.textContent = `إشارة النزول: لسه بدري على النزول — تابع من مكانك${comfortNote}`;
-        signalBadge.style.color = '#c4b5fd';
-        signalDesc.textContent = `الوقت التقديري لدخولك بعد نحو ${estimatedWaitMinutes} دقيقة؛ لا داعي للانتظار مبكراً في الصالة.`;
-      }
-
-      document.getElementById('etaClock').textContent = formatClockFromNow(estimatedWaitMinutes);
-
-      // Update Queue Lane Nodes
-      const lane = document.getElementById('queueLane');
-      lane.innerHTML = '';
-      const endTurn = Math.max(state.yourTurn + 1, state.currentTurn + 5);
-      for (let t = state.currentTurn; t <= endTurn; t++) {
-        const isCurrent = t === state.currentTurn;
-        const isUser = t === state.yourTurn;
-        const node = document.createElement('div');
-        node.className = `lane-node ${isCurrent ? 'current' : ''} ${isUser ? 'user-spot' : ''}`;
-        const offsetMin = (t - state.currentTurn) * state.avgMinutes;
-        node.innerHTML = `
-          <span class="lane-tag" style="background:${isCurrent ? 'rgba(34,211,238,0.2)' : isUser ? 'rgba(16,185,129,0.2)' : 'rgba(255,255,255,0.06)'}; color:${isCurrent ? '#67e8f9' : isUser ? '#6ee7b7' : '#cbd5e1'};">
-            ${isCurrent ? 'داخل الكشف' : isUser ? 'دورك' : 'منتظر'}
-          </span>
-          <div style="font-weight:900; font-size:1.05rem;">#${t}</div>
-          <div style="font-size:0.74rem; color:#94a3b8;">${isCurrent ? 'الآن' : formatClockFromNow(offsetMin)}</div>
-        `;
-        lane.appendChild(node);
-
-        // Insert a follow-up marker (م) after every 2nd turn for realistic flow visualization
-        if ((t - state.currentTurn) === 1 && state.followupsCount > 0) {
-          const fNode = document.createElement('div');
-          fNode.className = 'lane-node followup';
-          fNode.innerHTML = `
-            <span class="lane-tag" style="background:rgba(245,158,11,0.22); color:#fcd34d;">متابعة عملية</span>
-            <div style="font-weight:900; font-size:1.02rem; color:#fbbf24;">م-1</div>
-            <div style="font-size:0.74rem; color:#fde68a;">مسار مستقل</div>
-          `;
-          lane.appendChild(fNode);
+      function syncDayFromDate(isoStr) {
+        if (!isoStr) return;
+        const parts = isoStr.split('-');
+        if (parts.length !== 3) return;
+        const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (isNaN(dt.getTime())) return;
+        const dayName = arabicDays[dt.getDay()];
+        const daySelect = document.getElementById('visitDay');
+        if (daySelect) {
+          const hasOption = Array.from(daySelect.options).some(opt => opt.value === dayName);
+          if (hasOption) {
+            daySelect.value = dayName;
+            state.visitDay = dayName;
+          }
         }
       }
 
-      // Update Digital Ticket
-      document.getElementById('ticketBranch').textContent = branchesInfo[state.branch].label;
-      document.getElementById('ticketName').textContent = state.patientName;
-      document.getElementById('ticketVisit').textContent = `${state.visitDay} • ${visitTypeLabels[state.visitType]}`;
-      document.getElementById('ticketYourTurn').textContent = `#${state.yourTurn}`;
-      document.getElementById('ticketCurrTurn').textContent = `#${state.currentTurn}`;
-      document.getElementById('ticketLeaveTime').textContent =
-        leaveInMinutes === 0 ? 'الآن مناسب للتحرك' : `حوالي الساعة ${formatClockFromNow(leaveInMinutes)}`;
-      document.getElementById('ticketEnterTime').textContent = `حوالي الساعة ${formatClockFromNow(estimatedWaitMinutes)}`;
-    }
-
-    function copyTicketSummary() {
-      const summary = [
-        `عيادة د. بلال حسن الحسيني — ${branchesInfo[state.branch].label}`,
-        `المريض: ${state.patientName}`,
-        `اليوم والنوع: ${state.visitDay} • ${visitTypeLabels[state.visitType]}`,
-        `رقم الدور: #${state.yourTurn} (الدور الحالي: #${state.currentTurn})`,
-        `الوقت التقديري للنزول: ${document.getElementById('ticketLeaveTime').textContent}`,
-        `الوقت التقديري للكشف: ${document.getElementById('ticketEnterTime').textContent}`
-      ].join('
-');
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(summary).then(() => showToast('تم نسخ ملخص التذكرة'));
-      } else {
-        showToast('تم تجهيز ملخص التذكرة');
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
       }
-    }
 
-    // Initial render
-    recalculateAll();
+      function switchView(mode) {
+        state.view = mode === 'reception' ? 'reception' : 'patient';
+        const btnPatient = document.getElementById('btnPatientView');
+        const btnReception = document.getElementById('btnReceptionView');
+        const patientView = document.getElementById('patientView');
+        const receptionView = document.getElementById('receptionView');
+
+        if (btnPatient) btnPatient.classList.toggle('active', state.view === 'patient');
+        if (btnReception) btnReception.classList.toggle('active', state.view === 'reception');
+        if (patientView) patientView.classList.toggle('hidden', state.view !== 'patient');
+        if (receptionView) receptionView.classList.toggle('hidden', state.view !== 'reception');
+
+        if (state.view === 'reception' && receptionView) {
+          receptionView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function selectBranch(branchKey) {
+        state.branch = branchKey === 'muqataa' ? 'muqataa' : 'kafr_saqr';
+        document.getElementById('branchKafrSaqr').classList.toggle('active', state.branch === 'kafr_saqr');
+        document.getElementById('branchMuqataa').classList.toggle('active', state.branch === 'muqataa');
+        onDayOrBranchChange();
+      }
+
+      function onDateChange() {
+        const dateEl = document.getElementById('visitDate');
+        if (dateEl && dateEl.value) {
+          state.visitDate = dateEl.value;
+          syncDayFromDate(dateEl.value);
+        }
+        onDayOrBranchChange();
+      }
+
+      function onDayOrBranchChange() {
+        const dayEl = document.getElementById('visitDay');
+        state.visitDay = dayEl ? dayEl.value : 'السبت';
+        const isMonday = state.visitDay === 'الاثنين';
+        const notice = document.getElementById('mondayRuleNotice');
+        if (notice) notice.classList.toggle('hidden', !isMonday);
+
+        if (isMonday && state.branch !== 'muqataa') {
+          state.branch = 'muqataa';
+          document.getElementById('branchKafrSaqr').classList.remove('active');
+          document.getElementById('branchMuqataa').classList.add('active');
+          showToast('تم التحويل تلقائياً لفرع المقاطعة لأن يوم الاثنين مخصص للعمليات');
+        }
+
+        const badge = document.getElementById('selectedDayBadge');
+        if (badge) {
+          if (isMonday) {
+            badge.textContent = 'الاثنين: يوم عمليات (المقاطعة)';
+            badge.className = 'pill pill-violet';
+          } else {
+            badge.textContent = `اليوم: ${state.visitDay} • ${branchesInfo[state.branch].short}`;
+            badge.className = 'pill pill-cyan';
+          }
+        }
+
+        recalculateAll();
+      }
+
+      function stepCurrentTurn(delta) {
+        state.currentTurn = Math.max(1, state.currentTurn + delta);
+        if (state.yourTurn <= state.currentTurn) {
+          state.yourTurn = state.currentTurn + 3;
+        }
+        recalculateAll();
+      }
+
+      function addFollowupSlot() {
+        state.followupsCount += 1;
+        showToast(`تمت إضافة متابعة عملية (م-${state.followupsCount}) بمسار مستقل`);
+        recalculateAll();
+      }
+
+      function updateAdminSettings() {
+        const minsEl = document.getElementById('adminAvgMinutes');
+        const pulseEl = document.getElementById('adminPulseStatus');
+        const mins = minsEl ? parseInt(minsEl.value, 10) : state.avgMinutes;
+        if (!isNaN(mins) && mins >= 5 && mins <= 90) {
+          state.avgMinutes = mins;
+        }
+        if (pulseEl) {
+          state.pulseStatus = pulseEl.value;
+        }
+        recalculateAll();
+      }
+
+      function handleBookingSubmit(e) {
+        e.preventDefault();
+        const nameInput = document.getElementById('patientName').value.trim();
+        state.patientName = nameInput || 'ضيف العيادة';
+        state.visitDate = document.getElementById('visitDate').value || state.visitDate;
+        state.visitDay = document.getElementById('visitDay').value;
+        state.visitType = document.getElementById('visitType').value;
+        state.travelMinutes = Math.max(5, parseInt(document.getElementById('travelMinutes').value, 10) || 20);
+        state.childFlag = document.getElementById('flagChild').checked;
+        state.farFlag = document.getElementById('flagFar').checked;
+        state.allergyFlag = document.getElementById('flagAllergy').checked;
+
+        state.yourTurn = state.currentTurn + 4;
+        recalculateAll();
+        showToast('تم تحديث تذكرة الدور ووقت النزول التقديري');
+      }
+
+      function formatClockFromNow(minutesFromNow) {
+        const now = new Date();
+        const target = new Date(now.getTime() + Math.max(0, minutesFromNow) * 60000);
+        return target.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function recalculateAll() {
+        const visitTypeEl = document.getElementById('visitType');
+        const travelEl = document.getElementById('travelMinutes');
+        if (visitTypeEl) state.visitType = visitTypeEl.value;
+        if (travelEl) state.travelMinutes = Math.max(5, parseInt(travelEl.value, 10) || 20);
+
+        const casesAhead = Math.max(0, state.yourTurn - state.currentTurn);
+        const pulseMultiplier = state.pulseStatus === 'busy' ? 1.2 : 1.0;
+        const followupBufferMinutes = Math.min(state.followupsCount, 2) * 8;
+        const estimatedWaitMinutes = Math.round(casesAhead * state.avgMinutes * pulseMultiplier + followupBufferMinutes);
+        const leaveInMinutes = Math.max(0, estimatedWaitMinutes - state.travelMinutes);
+
+        const banner = document.getElementById('pulseBanner');
+        const pulseTitle = document.getElementById('pulseTitle');
+        const pulseSub = document.getElementById('pulseSub');
+        if (banner) banner.classList.remove('warn', 'alert');
+
+        if (state.pulseStatus === 'busy') {
+          if (banner) banner.classList.add('warn');
+          if (pulseTitle) pulseTitle.textContent = 'ضغط مرتفع بالعيادة حالياً — يتم تحديث التقدير الزمني تلقائياً';
+          if (pulseSub) pulseSub.textContent = `متوسط الكشف ${state.avgMinutes} دقيقة • ننصح بمتابعة الإشارة قبل النزول`;
+        } else if (state.pulseStatus === 'break') {
+          if (banner) banner.classList.add('alert');
+          if (pulseTitle) pulseTitle.textContent = 'استراحة قصيرة أو تحضير حالة داخل العيادة';
+          if (pulseSub) pulseSub.textContent = 'سيستأنف الدور فوراً — يمكنك متابعة رقمك من مكانك دون تزاحم';
+        } else {
+          if (pulseTitle) pulseTitle.textContent = 'الدكتور متواجد والكشف مستمر بانتظام';
+          if (pulseSub) pulseSub.textContent = `متوسط زمن الكشف ${state.avgMinutes} دقيقة • متابعات العمليات تُرتّب بمسار مستقل (م)`;
+        }
+
+        document.getElementById('currentTurnDisplay').textContent = `#${state.currentTurn}`;
+        document.getElementById('yourTurnDisplay').textContent = `#${state.yourTurn}`;
+        document.getElementById('yourTurnSub').textContent =
+          casesAhead === 0 ? 'دورك الآن — توجه للعيادة' : `متبقي أمامك: ${casesAhead} حالات`;
+        document.getElementById('avgSlotDisplay').innerHTML =
+          `${state.avgMinutes} <span style="font-size:0.95rem; font-weight:700;">دقيقة</span>`;
+
+        const fList = Array.from({ length: state.followupsCount }, (_, i) => `م-${i + 1}`);
+        document.getElementById('followupsCountDisplay').textContent = fList.join('، ');
+        document.getElementById('followupListText').textContent = `المسجلة اليوم: ${fList.join('، ')}`;
+        document.getElementById('adminCurrTurn').textContent = `#${state.currentTurn}`;
+
+        const signalCard = document.getElementById('signalCard');
+        const signalBadge = document.getElementById('signalBadge');
+        const signalTitle = document.getElementById('signalTitle');
+        const signalDesc = document.getElementById('signalDesc');
+        signalCard.classList.remove('amber', 'home');
+
+        const comfortNote = state.childFlag
+          ? ' (مراعاة راحة الطفل وتجنب الانتظار الطويل)'
+          : state.farFlag
+          ? ' (مع مراعاة مسافة الطريق)'
+          : '';
+
+        if (leaveInMinutes <= 10) {
+          signalTitle.textContent = `إشارة النزول: استعد للتحرك الآن${comfortNote}`;
+          signalBadge.style.color = '#34d399';
+          signalDesc.textContent = `متبقي حوالي ${estimatedWaitMinutes} دقيقة تقديرية على دخولك وزمن طريقك ${state.travelMinutes} دقيقة — تحرك الآن لتصل في وقت مناسب.`;
+        } else if (leaveInMinutes <= 35) {
+          signalCard.classList.add('amber');
+          signalTitle.textContent = `إشارة النزول: جهّز نفسك وتحرك خلال ${leaveInMinutes} دقيقة${comfortNote}`;
+          signalBadge.style.color = '#fbbf24';
+          signalDesc.textContent = `الحركة تسير تدريجياً؛ تجهّز للنزول بحيث يكون وصولك قريباً من موعد دخولك التقديري.`;
+        } else {
+          signalCard.classList.add('home');
+          signalTitle.textContent = `إشارة النزول: لسه بدري على النزول — تابع من مكانك${comfortNote}`;
+          signalBadge.style.color = '#c4b5fd';
+          signalDesc.textContent = `الوقت التقديري لدخولك بعد نحو ${estimatedWaitMinutes} دقيقة؛ لا داعي للانتظار مبكراً في الصالة.`;
+        }
+
+        document.getElementById('etaClock').textContent = formatClockFromNow(estimatedWaitMinutes);
+
+        const lane = document.getElementById('queueLane');
+        lane.innerHTML = '';
+        const endTurn = Math.max(state.yourTurn + 1, state.currentTurn + 5);
+        for (let t = state.currentTurn; t <= endTurn; t++) {
+          const isCurrent = t === state.currentTurn;
+          const isUser = t === state.yourTurn;
+          const node = document.createElement('div');
+          node.className = `lane-node ${isCurrent ? 'current' : ''} ${isUser ? 'user-spot' : ''}`;
+          const offsetMin = (t - state.currentTurn) * state.avgMinutes;
+          node.innerHTML = `
+            <span class="lane-tag" style="background:${isCurrent ? 'rgba(34,211,238,0.2)' : isUser ? 'rgba(16,185,129,0.2)' : 'rgba(255,255,255,0.06)'}; color:${isCurrent ? '#67e8f9' : isUser ? '#6ee7b7' : '#cbd5e1'};">
+              ${isCurrent ? 'داخل الكشف' : isUser ? 'دورك' : 'منتظر'}
+            </span>
+            <div style="font-weight:900; font-size:1.05rem;">#${t}</div>
+            <div style="font-size:0.74rem; color:#94a3b8;">${isCurrent ? 'الآن' : formatClockFromNow(offsetMin)}</div>
+          `;
+          lane.appendChild(node);
+
+          if ((t - state.currentTurn) === 1 && state.followupsCount > 0) {
+            const fNode = document.createElement('div');
+            fNode.className = 'lane-node followup';
+            fNode.innerHTML = `
+              <span class="lane-tag" style="background:rgba(245,158,11,0.22); color:#fcd34d;">متابعة عملية</span>
+              <div style="font-weight:900; font-size:1.02rem; color:#fbbf24;">م-1</div>
+              <div style="font-size:0.74rem; color:#fde68a;">مسار مستقل</div>
+            `;
+            lane.appendChild(fNode);
+          }
+        }
+
+        const dateDisplay = state.visitDate ? `${state.visitDay} (${state.visitDate})` : state.visitDay;
+        document.getElementById('ticketBranch').textContent = branchesInfo[state.branch].label;
+        document.getElementById('ticketName').textContent = state.patientName;
+        document.getElementById('ticketDateDay').textContent = dateDisplay;
+        document.getElementById('ticketVisit').textContent = visitTypeLabels[state.visitType];
+        document.getElementById('ticketYourTurn').textContent = `#${state.yourTurn}`;
+        document.getElementById('ticketCurrTurn').textContent = `#${state.currentTurn}`;
+        document.getElementById('ticketLeaveTime').textContent =
+          leaveInMinutes === 0 ? 'الآن مناسب للتحرك' : `حوالي الساعة ${formatClockFromNow(leaveInMinutes)}`;
+        document.getElementById('ticketEnterTime').textContent = `حوالي الساعة ${formatClockFromNow(estimatedWaitMinutes)}`;
+      }
+
+      function copyTicketSummary() {
+        const dateDisplay = state.visitDate ? `${state.visitDay} (${state.visitDate})` : state.visitDay;
+        const summary = [
+          `عيادة د. بلال حسن الحسيني — ${branchesInfo[state.branch].label}`,
+          `المريض: ${state.patientName}`,
+          `التاريخ واليوم: ${dateDisplay}`,
+          `نوع الزيارة: ${visitTypeLabels[state.visitType]}`,
+          `رقم الدور: #${state.yourTurn} (الدور الحالي: #${state.currentTurn})`,
+          `الوقت التقديري للنزول: ${document.getElementById('ticketLeaveTime').textContent}`,
+          `الوقت التقديري للكشف: ${document.getElementById('ticketEnterTime').textContent}`
+        ].join('\n');
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).then(() => showToast('تم نسخ ملخص التذكرة'));
+        } else {
+          showToast('تم تجهيز ملخص التذكرة');
+        }
+      }
+
+      function bindEvents() {
+        const btnPatient = document.getElementById('btnPatientView');
+        const btnReception = document.getElementById('btnReceptionView');
+        if (btnPatient) btnPatient.addEventListener('click', () => switchView('patient'));
+        if (btnReception) btnReception.addEventListener('click', () => switchView('reception'));
+
+        document.getElementById('branchKafrSaqr').addEventListener('click', () => selectBranch('kafr_saqr'));
+        document.getElementById('branchMuqataa').addEventListener('click', () => selectBranch('muqataa'));
+
+        document.getElementById('visitDate').addEventListener('change', onDateChange);
+        document.getElementById('visitDay').addEventListener('change', onDayOrBranchChange);
+        document.getElementById('visitType').addEventListener('change', recalculateAll);
+        document.getElementById('travelMinutes').addEventListener('change', recalculateAll);
+        document.getElementById('flagChild').addEventListener('change', recalculateAll);
+        document.getElementById('flagFar').addEventListener('change', recalculateAll);
+        document.getElementById('flagAllergy').addEventListener('change', recalculateAll);
+        document.getElementById('bookingForm').addEventListener('submit', handleBookingSubmit);
+        document.getElementById('btnCopyTicket').addEventListener('click', copyTicketSummary);
+
+        document.getElementById('btnPrevTurn').addEventListener('click', () => stepCurrentTurn(-1));
+        document.getElementById('btnNextTurn').addEventListener('click', () => stepCurrentTurn(1));
+        document.getElementById('btnAddFollowup').addEventListener('click', addFollowupSlot);
+        document.getElementById('adminAvgMinutes').addEventListener('change', updateAdminSettings);
+        document.getElementById('adminPulseStatus').addEventListener('change', updateAdminSettings);
+      }
+
+      bindEvents();
+      initDefaultDate();
+      recalculateAll();
+    })();
   </script>
 </body>
 </html>
